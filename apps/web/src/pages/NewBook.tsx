@@ -6,11 +6,13 @@ import {
   FORMAT_PRESETS,
   LOCALES,
   LOCALE_LABELS,
+  PHOTO_LABELS_LABELS,
   THEMES,
   formatGroup,
   formatIsoRange,
   normalizeLocale,
   type Locale,
+  type PhotoLabels,
   type BookFormat,
   type SavedPet,
 } from '@bookbinder/shared';
@@ -782,6 +784,7 @@ export function NewBookPage() {
   const [title, setTitle] = useState('');
   const [titleEdited, setTitleEdited] = useState(false);
   const [formatId, setFormatId] = useState(DEFAULT_FORMAT_ID);
+  const [photoLabels, setPhotoLabels] = useState<PhotoLabels>('place');
   const [locale, setLocale] = useState<Locale>(() => normalizeLocale(typeof navigator !== 'undefined' ? navigator.language : undefined));
   const [targetPages, setTargetPages] = useState(TARGET_PAGES);
   const [submitted, setSubmitted] = useState(false);
@@ -901,6 +904,7 @@ export function NewBookPage() {
         formatId,
         themeId: DEFAULT_THEME_ID,
         locale,
+        ...(photoLabels === 'none' ? {} : { themeOverrides: { photoLabels } }),
         rules: { sources: buildSources(), targetPages, featuredPersonIds },
       },
       { onSuccess: (book) => navigate(`/books/${encodeURIComponent(book.id)}/review`) },
@@ -1157,6 +1161,17 @@ export function NewBookPage() {
                     {LOCALES.map((l) => (
                       <option key={l} value={l}>
                         {LOCALE_LABELS[l]}
+                      </option>
+                    ))}
+                  </Select>
+                )}
+              </Field>
+              <Field label="Photo labels" hint="Printed small under each photo; on photos that fill the page, on a small label inside the corner.">
+                {({ id, describedBy }) => (
+                  <Select id={id} value={photoLabels} onChange={(e) => setPhotoLabels(e.target.value as PhotoLabels)} aria-describedby={describedBy}>
+                    {(Object.keys(PHOTO_LABELS_LABELS) as PhotoLabels[]).map((l) => (
+                      <option key={l} value={l}>
+                        {PHOTO_LABELS_LABELS[l]}
                       </option>
                     ))}
                   </Select>

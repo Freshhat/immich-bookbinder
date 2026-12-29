@@ -49,9 +49,9 @@ export function formatDateIn(locale: Locale, iso: string | undefined): string {
 }
 
 /** Short numeric date for the UI: "5/12/2026" (en) / "12.05.2026" (de). */
-export function formatShortDateIn(locale: Locale, iso: string | null | undefined): string {
+export function formatShortDateIn(locale: Locale, iso: string | null | undefined, utc = false): string {
   const d = parseIso(iso ?? undefined);
-  return d ? fmt(locale, { year: 'numeric', month: '2-digit', day: '2-digit' }, false).format(d) : '—';
+  return d ? fmt(locale, { year: 'numeric', month: '2-digit', day: '2-digit' }, utc).format(d) : '—';
 }
 
 /** Date + time for the UI: "May 12, 2:04 PM" / "12. Mai, 14:04". */
@@ -125,3 +125,57 @@ export function dayChapterTitleIn(locale: Locale, first: number, last: number | 
 }
 
 export const UNDATED_LABELS: Record<Locale, string> = { en: 'Undated', de: 'Ohne Datum' };
+
+/** Country names as Immich stores them (English) where Intl's English name is a different one. */
+const COUNTRY_ALIASES: Record<string, string> = {
+  'united states of america': 'US',
+  usa: 'US',
+  turkey: 'TR',
+  'czech republic': 'CZ',
+  'russian federation': 'RU',
+  'republic of korea': 'KR',
+  'south korea': 'KR',
+  'korea, republic of': 'KR',
+  'viet nam': 'VN',
+  "people's republic of china": 'CN',
+  'holy see': 'VA',
+  'holy see (vatican city state)': 'VA',
+  'republic of moldova': 'MD',
+  'united republic of tanzania': 'TZ',
+  'republic of ireland': 'IE',
+  'the netherlands': 'NL',
+  macedonia: 'MK',
+  'the republic of north macedonia': 'MK',
+  'bosnia and herzegovina': 'BA',
+  'hong kong': 'HK',
+  "cote d'ivoire": 'CI',
+  'syrian arab republic': 'SY',
+  'islamic republic of iran': 'IR',
+  'the bahamas': 'BS',
+  'the gambia': 'GM',
+};
+
+let countryCodes: Map<string, string> | undefined;
+function countryCode(name: string): string | undefined {
+  if (!countryCodes) {
+    countryCodes = new Map();
+    const en = new Intl.DisplayNames(['en'], { type: 'region', fallback: 'none' });
+    for (let a = 65; a <= 90; a++) {
+      for (let b = 65; b <= 90; b++) {
+        const code = String.fromCharCode(a, b);
+        const label = en.of(code)?.toLowerCase();
+        // Retired codes (DD for Germany) canonicalise to the current one: skip them.
+        if (label && !countryCodes.has(label) && Intl.getCanonicalLocales(`und-${code}`)[0] === `und-${code}`) countryCodes.set(label, code);
+      }
+    }
+    for (const [label, code] of Object.entries(COUNTRY_ALIASES)) countryCodes.set(label, code);
+  }
+  return countryCodes.get(name.trim().toLowerCase());
+}
+
+/** A country name from Immich in the book's language: "Germany" -> "Deutschland" (de). Unknown names stay as they are. */
+export function countryNameIn(locale: Locale, name: string): string {
+  if (locale === 'en') return name;
+  const code = countryCode(name);
+  return (code && new Intl.DisplayNames([bcp47(locale)], { type: 'region' }).of(code)) || name;
+}

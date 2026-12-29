@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
 import { AiJob, AiTest, Book, BookAsset, ImmichStatus, LuluRemoteJob, LuluStatus, LuluWebhookView, NotificationTest, OrderView, Preflight, ReachabilityReport, RenderJob, SelectionRun, SelectionView, SettingsView, ShareView } from '@bookbinder/shared';
-import type { AiJobKind, AiSettingsInput, CreateShareInput, DecisionChoice, ImmichConnectionInput, Locale, LuluConnectionInput, LuluEnv, NotificationSettingsInput, PrepareOrderInput, RenderKind, SavedPet, SelectionRules, SelectionSource, UpdateShareInput } from '@bookbinder/shared';
+import type { AiJobKind, AiSettingsInput, CreateShareInput, DecisionChoice, ImmichConnectionInput, Locale, LuluConnectionInput, LuluEnv, NotificationSettingsInput, PrepareOrderInput, RenderKind, SavedPet, SelectionRules, SelectionSource, ThemeOverrides, UpdateShareInput } from '@bookbinder/shared';
 import { del, get, isApiError, post, put } from './api.ts';
 
 /* ---------- Schemas for endpoints without a shared type ---------- */
@@ -384,6 +384,7 @@ export interface CreateBookInput {
   themeId: string;
   /** Locale of the printed book (M8). */
   locale?: Locale;
+  themeOverrides?: ThemeOverrides;
   rules?: Partial<Omit<SelectionRules, 'sources'>> & { sources: Array<SourceInput | SelectionSource> };
 }
 

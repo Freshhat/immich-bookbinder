@@ -1,4 +1,4 @@
-import { Book, CreateRenderInput, FORMAT_PRESETS, Id, Locale, SelectionRules, LuluProduct, type BookAsset, type Preflight, type RenderJob } from '@bookbinder/shared';
+import { Book, CreateRenderInput, FORMAT_PRESETS, Id, Locale, SelectionRules, LuluProduct, ThemeOverrides, type BookAsset, type Preflight, type RenderJob } from '@bookbinder/shared';
 import { preflightBook } from '@bookbinder/layout';
 import type { FastifyPluginAsync, FastifyReply } from 'fastify';
 import { randomUUID } from 'node:crypto';
@@ -16,6 +16,7 @@ const CreateBookInput = z.object({
   themeId: Id,
   /** Locale of the printed book (M8). */
   locale: Locale.optional(),
+  themeOverrides: ThemeOverrides.optional(),
   rules: SelectionRules.optional(),
   luluProduct: LuluProduct.optional(),
 });

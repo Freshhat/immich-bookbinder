@@ -5,7 +5,7 @@ import type { CSSProperties, KeyboardEvent, PointerEvent, ReactNode } from 'reac
 import type { BookAsset, BookFormat, Crop, Locale, Page, SlotContent, SlotFrame, SlotSpec, Template, TextStyle, Theme } from '@bookbinder/shared';
 import { PT_PER_IN, PX_PER_IN } from '@bookbinder/shared';
 import { COLOPHON_TEMPLATE_ID, DEFAULT_TEXT_STYLE, QR_QUIET_ZONE, encodeQr, cropImageStyle, getTemplate, pagePx, pageSlots, planMap, qrPath, slotToPx, type MapPoint } from '@bookbinder/layout';
-import { autoCaption, photographsLabel } from './captions.js';
+import { describedCaption, autoCaption, photoLabel, photographsLabel } from './captions.js';
 
 /** A chapter as the opener pages need it. */
 export interface ChapterMeta {
@@ -173,6 +173,16 @@ export function photoFrameStyle(theme: Theme, slot: Pick<SlotSpec, 'bleed'>, fil
     default:
       return {};
   }
+}
+
+/** Average glyph width of the label face in em; errs on the wide side so a label rarely needs the ellipsis. */
+const LABEL_EM = 0.52;
+
+/** The label printed with a photo in a box `w` px wide, and the size it prints at. Undefined when there is nothing to print. */
+export function slotLabel(theme: Theme, asset: BookAsset | undefined, w: number, locale: Locale | undefined): { text: string; fontSize: number; stripPx: number } | undefined {
+  const fontSize = Math.min(theme.captionSizePx, w < 260 ? 10 : 12);
+  const text = photoLabel(asset, theme.photoLabels, locale, Math.floor(w / (fontSize * LABEL_EM)));
+  return text ? { text, fontSize, stripPx: Math.round(fontSize * 1.7) } : undefined;
 }
 
 /** Rotation and stacking of a slot box (shared by pages and the cover). */
@@ -349,6 +359,31 @@ function PageViewImpl({
 
           if (slot.role === 'hero' || slot.role === 'photo') {
             const asset = content?.assetId ? assets.get(content.assetId) : undefined;
+            const label = slotLabel(theme, asset, r.w, meta.locale);
+            const labelText: CSSProperties = label
+              ? {
+                  fontFamily: theme.bodyFont,
+                  fontStyle: theme.captionItalic ? 'italic' : 'normal',
+                  fontSize: label.fontSize,
+                  lineHeight: `${label.stripPx}px`,
+                  height: label.stripPx,
+                  color: theme.caption,
+                  whiteSpace: 'nowrap',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                }
+              : {};
+            // Under a photo inside the page: the picture gives up a strip for its label.
+            const strip = label && !slot.bleed ? label.stripPx : 0;
+            const frameCss = photoFrameStyle(theme, slot, Boolean(asset));
+            const img = asset ? (
+              <img
+                src={imageSrc({ asset, wIn, hIn: hIn - strip / PX_PER_IN, crop: content?.crop })}
+                alt=""
+                draggable={false}
+                style={{ display: 'block', ...cropImageStyle(croppedImages ? undefined : content?.crop) }}
+              />
+            ) : null;
             return (
               <div
                 key={slot.id}
@@ -356,10 +391,10 @@ function PageViewImpl({
                 data-slot-id={slot.id}
                 style={{
                   ...base,
-                  overflow: 'hidden',
+                  overflow: strip ? 'visible' : 'hidden',
                   boxSizing: 'border-box',
                   background: asset ? undefined : 'rgba(0,0,0,0.05)',
-                  ...photoFrameStyle(theme, slot, Boolean(asset)),
+                  ...(strip ? {} : frameCss),
                   cursor: interactive ? (designing ? 'move' : 'pointer') : undefined,
                   outline: selected ? '3px solid #7c8cff' : undefined,
                   outlineOffset: selected ? -3 : undefined,
@@ -367,13 +402,36 @@ function PageViewImpl({
                 {...hooks}
                 aria-label={interactive ? (asset ? `Photo ${asset.fileName ?? asset.id}` : `Empty slot ${slot.id}`) : undefined}
               >
-                {asset ? (
-                  <img
-                    src={imageSrc({ asset, wIn, hIn, crop: content?.crop })}
-                    alt=""
-                    draggable={false}
-                    style={{ display: 'block', ...cropImageStyle(croppedImages ? undefined : content?.crop) }}
-                  />
+                {strip ? (
+                  <div className="bb-photo" style={{ position: 'relative', width: '100%', height: r.h - strip, overflow: 'hidden', boxSizing: 'border-box', ...frameCss }}>
+                    {img}
+                  </div>
+                ) : (
+                  img
+                )}
+                {label && strip ? (
+                  <div className="bb-photo-label" style={labelText}>
+                    {label.text}
+                  </div>
+                ) : null}
+                {label && !strip ? (
+                  // On a photo that runs off the page: a solid paper tag inside the safety area. No opacity,
+                  // because PDF 1.3 (CEWE) has no transparency and the page would print as one image.
+                  <div
+                    className="bb-photo-label bb-photo-label--tag"
+                    style={{
+                      ...labelText,
+                      position: 'absolute',
+                      left: Math.max(0, bleed + safety - r.x),
+                      bottom: Math.max(safety * 0.5, r.y + r.h - (bleed + trimH - safety)),
+                      maxWidth: Math.min(r.w, trimW - 2 * safety),
+                      boxSizing: 'border-box',
+                      padding: '0 8px',
+                      background: theme.paper,
+                    }}
+                  >
+                    {label.text}
+                  </div>
                 ) : null}
                 {slotOverlay ? slotOverlay({ slot, content, asset, wIn, hIn }) : null}
               </div>
@@ -398,7 +456,13 @@ function PageViewImpl({
             );
           }
 
-          const text = adHoc ? (content?.text ?? '') : textFor(template, slot, content, page, assets, meta);
+          // With a label under every photo the automatic page caption would only repeat the first one.
+          const labelled = Boolean(theme.photoLabels && theme.photoLabels !== 'none') && slot.role === 'caption' && content?.text === undefined && slot.id === 'cap';
+          const text = adHoc
+            ? (content?.text ?? '')
+            : labelled
+              ? describedCaption(pagePhotos(page, assets))
+              : textFor(template, slot, content, page, assets, meta);
           const textHooks: Record<string, unknown> = designing ? { ...hooks, 'aria-label': `Text ${slot.id}` } : {};
           const textOutline: CSSProperties = designing ? { cursor: 'move', outline: selected ? '2px solid #7c8cff' : undefined, outlineOffset: 2 } : {};
           if (slot.role === 'folio') {

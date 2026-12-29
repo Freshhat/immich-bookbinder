@@ -1,5 +1,9 @@
 import { z } from 'zod';
 
+/** What is printed with every photo: nothing, the date, or the date and the place. */
+export const PhotoLabels = z.enum(['none', 'date', 'place']);
+export type PhotoLabels = z.infer<typeof PhotoLabels>;
+
 /** Visual theme for rendered pages. Values chosen on the design canvas (docs/design.md). */
 export const Theme = z.object({
   id: z.string(),
@@ -18,6 +22,8 @@ export const Theme = z.object({
   photoGapIn: z.number(),
   /** How photos are framed (M7): nothing, a hairline in the caption colour, a soft drop shadow, or a paper mat with a hairline. */
   frameStyle: z.enum(['none', 'hairline', 'shadow', 'mat']).default('none'),
+  /** Date and place under every photo; absent = none. */
+  photoLabels: PhotoLabels.optional(),
 });
 export type Theme = z.infer<typeof Theme>;
 export type FrameStyle = Theme['frameStyle'];
@@ -35,6 +41,7 @@ export const ThemeOverrides = z.object({
   /** Caption size in CSS px at 96 ppi (the theme's is 13–14). */
   captionSizePx: z.number().min(8).max(24).optional(),
   frameStyle: Theme.shape.frameStyle.optional(),
+  photoLabels: PhotoLabels.optional(),
 });
 export type ThemeOverrides = z.infer<typeof ThemeOverrides>;
 
@@ -43,6 +50,12 @@ export const FRAME_STYLE_LABELS: Record<FrameStyle, string> = {
   hairline: 'Hairline',
   shadow: 'Soft shadow',
   mat: 'Paper mat',
+};
+
+export const PHOTO_LABELS_LABELS: Record<PhotoLabels, string> = {
+  none: 'None',
+  date: 'Date',
+  place: 'Date and place',
 };
 
 export const THEMES: Record<string, Theme> = {
@@ -113,5 +126,6 @@ export function resolveTheme(themeId: string, overrides?: ThemeOverrides | undef
     ...(overrides.accent !== undefined ? { accent: overrides.accent } : {}),
     ...(overrides.captionSizePx !== undefined ? { captionSizePx: overrides.captionSizePx } : {}),
     ...(overrides.frameStyle !== undefined ? { frameStyle: overrides.frameStyle } : {}),
+    ...(overrides.photoLabels !== undefined ? { photoLabels: overrides.photoLabels } : {}),
   };
 }

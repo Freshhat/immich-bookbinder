@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { FRAME_STYLE_LABELS, LOCALES, LOCALE_LABELS, THEMES, THEME_IDS, resolveTheme, type Book, type FrameStyle, type Locale, type ThemeOverrides } from '@bookbinder/shared';
+import { FRAME_STYLE_LABELS, LOCALES, LOCALE_LABELS, PHOTO_LABELS_LABELS, THEMES, THEME_IDS, resolveTheme, type Book, type FrameStyle, type Locale, type PhotoLabels, type ThemeOverrides } from '@bookbinder/shared';
 import { Icon } from './Icon.tsx';
 import { Button, Field, Note, Select } from './ui.tsx';
 import { useSaveBook } from '../lib/queries.ts';
@@ -66,6 +66,17 @@ export function LookCard({ book }: { book: Book }) {
               {THEME_IDS.map((tid) => (
                 <option key={tid} value={tid}>
                   {THEMES[tid]!.name}
+                </option>
+              ))}
+            </Select>
+          )}
+        </Field>
+        <Field label="Photo labels" hint="Printed small under each photo; on photos that fill the page, on a small label inside the corner.">
+          {({ id }) => (
+            <Select id={id} value={overrides.photoLabels ?? 'none'} onChange={(e) => set({ photoLabels: e.target.value === 'none' ? undefined : (e.target.value as PhotoLabels) })}>
+              {(Object.keys(PHOTO_LABELS_LABELS) as PhotoLabels[]).map((l) => (
+                <option key={l} value={l}>
+                  {PHOTO_LABELS_LABELS[l]}
                 </option>
               ))}
             </Select>

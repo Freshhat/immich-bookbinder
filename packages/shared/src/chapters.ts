@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { UNDATED_LABELS, dayChapterTitleIn, formatDateRangeIn, type Locale } from './locale.js';
+import { UNDATED_LABELS, countryNameIn, dayChapterTitleIn, formatDateRangeIn, type Locale } from './locale.js';
 
 /*
  * Chapter planning (M3). Pure and deterministic so the selection engine (per-chapter budgets), the
@@ -145,13 +145,21 @@ export function placeKeys(photos: readonly ChapterPhoto[]): Map<string, string> 
       if (!label) {
         const country = cluster.items.map((p) => clean(p.country)).find(Boolean);
         label = country
-          ? `Somewhere in ${country}`
+          ? `${SOMEWHERE}${country}`
           : `${cluster.lat.toFixed(2)}°, ${cluster.lon.toFixed(2)}°`;
       }
       for (const p of cluster.items) keys.set(p.id, label);
     }
   }
   return keys;
+}
+
+const SOMEWHERE = 'Somewhere in ';
+
+/** A place key as a chapter title: city names stay, "Somewhere in Italy" follows the book's language. */
+function placeTitle(key: string, locale: Locale): string {
+  if (locale !== 'de' || !key.startsWith(SOMEWHERE)) return key;
+  return `Unterwegs: ${countryNameIn(locale, key.slice(SOMEWHERE.length))}`;
 }
 
 interface Run {
@@ -336,7 +344,7 @@ export function planChapters(photos: readonly ChapterPhoto[], opts: ChapterOptio
       return {
         id: `ch${i + 1}`,
         title,
-        subtitle: [range, place].filter(Boolean).join(' · '),
+        subtitle: [range, place ? placeTitle(place, locale) : undefined].filter(Boolean).join(' · '),
         ...(place ? { place } : {}),
         ...(country ? { country } : {}),
         ...span,
@@ -345,8 +353,8 @@ export function planChapters(photos: readonly ChapterPhoto[], opts: ChapterOptio
     }
     return {
       id: `ch${i + 1}`,
-      title: run.key,
-      subtitle: [range, countries.size > 1 ? country : undefined].filter(Boolean).join(' · '),
+      title: placeTitle(run.key, locale),
+      subtitle: [range, countries.size > 1 && country ? countryNameIn(locale, country) : undefined].filter(Boolean).join(' · '),
       place: run.key,
       ...(country ? { country } : {}),
       ...span,

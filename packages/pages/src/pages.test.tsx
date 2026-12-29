@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { FORMAT_PRESETS, LuluProduct, THEMES, resolveTheme, type BookAsset, type BookCover, type Page } from '@bookbinder/shared';
 import { TEMPLATES, coverGeometry, paginate } from '@bookbinder/layout';
 import { describe, expect, it } from 'vitest';
-import { autoCaption, dateRangeLabel, formatTakenDate } from './captions.js';
+import { autoCaption, dateRangeLabel, formatTakenDate, photoLabel } from './captions.js';
 import { CoverView, coverPxToUnits, coverSlotPx, coverText } from './CoverView.js';
 import { PageView, pagePhotos, type ImageSrc } from './PageView.js';
 import { bookMetaFor } from './meta.js';
@@ -360,5 +360,41 @@ describe('cover', () => {
     expect(html).toContain(`@page { size: ${g.widthIn}in ${g.heightIn}in; margin: 0; }`);
     expect(html.match(/class="bb-sheet bb-sheet--cover"/g)).toHaveLength(1);
     expect(html).not.toContain('class="bb-sheet"');
+  });
+});
+
+describe('photo labels', () => {
+  const { assets, pages } = fixtures(14);
+  const asset: BookAsset = { ...[...assets.values()][1]!, takenAt: '2024-05-12T10:00:00.000Z', city: 'Hurghada', country: 'Egypt' };
+
+  it('writes date and place, and shortens them for narrow photos', () => {
+    expect(photoLabel(asset, 'place', 'de')).toBe('12. Mai 2024 · Hurghada, Ägypten');
+    expect(photoLabel(asset, 'place', 'de', 25)).toBe('12. Mai 2024 · Hurghada');
+    expect(photoLabel(asset, 'place', 'de', 21)).toBe('12.05.2024 · Hurghada');
+    expect(photoLabel(asset, 'place', 'de', 12)).toBe('12. Mai 2024');
+    expect(photoLabel(asset, 'date', 'de')).toBe('12. Mai 2024');
+    expect(photoLabel({ ...asset, takenAt: undefined }, 'place', 'de')).toBe('Hurghada, Ägypten');
+    expect(photoLabel({ ...asset, city: undefined, country: undefined }, 'place', 'de')).toBe('12. Mai 2024');
+    expect(photoLabel(asset, 'none', 'de')).toBe('');
+    expect(photoLabel(asset, undefined, 'de')).toBe('');
+  });
+
+  it('prints one label per photo, takes the strip off the picture and drops the repeated page caption', () => {
+    const labelled = resolveTheme('warm-editorial', { photoLabels: 'place' });
+    for (const page of pages) {
+      const filled = page.slots.filter((s) => s.assetId).length;
+      const html = renderToStaticMarkup(<PageView page={page} format={format} theme={labelled} assets={assets} imageSrc={imageSrc} meta={meta} />);
+      expect(html.match(/class="bb-photo-label[ "]/g)?.length ?? 0).toBe(filled);
+      expect(renderToStaticMarkup(<PageView page={page} format={format} theme={theme} assets={assets} imageSrc={imageSrc} meta={meta} />)).not.toContain('bb-photo-label');
+    }
+    const matted = { ...pages[2]!, templateId: 'one-up-matted', slots: [{ slotId: 'p1', assetId: 'a1' }] };
+    const html = renderToStaticMarkup(<PageView page={matted} format={format} theme={labelled} assets={assets} imageSrc={imageSrc} meta={meta} />);
+    const plain = renderToStaticMarkup(<PageView page={matted} format={format} theme={theme} assets={assets} imageSrc={imageSrc} meta={meta} />);
+    const h = (s: string) => Number(/h=([\d.]+)"/.exec(s)![1]);
+    expect(h(plain) - h(html)).toBeCloseTo(20 / 96, 1);
+    expect(plain).toContain('data-slot-id="cap"');
+    expect(html).not.toContain('data-slot-id="cap"');
+    const bleed = { ...matted, templateId: 'one-up-full-bleed' };
+    expect(renderToStaticMarkup(<PageView page={bleed} format={format} theme={labelled} assets={assets} imageSrc={imageSrc} meta={meta} />)).toContain('bb-photo-label--tag');
   });
 });

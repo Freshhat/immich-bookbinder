@@ -1,5 +1,5 @@
-import type { BookAsset, Locale } from '@bookbinder/shared';
-import { formatDateIn, formatDateRangeIn, photographsLabelIn } from '@bookbinder/shared';
+import type { BookAsset, Locale, PhotoLabels } from '@bookbinder/shared';
+import { countryNameIn, formatDateIn, formatDateRangeIn, formatShortDateIn, photographsLabelIn } from '@bookbinder/shared';
 
 function parse(iso: string | undefined): Date | undefined {
   if (!iso) return undefined;
@@ -24,10 +24,15 @@ export function dateRangeLabel(assets: Iterable<Pick<BookAsset, 'takenAt'>>, loc
   return formatDateRangeIn(locale, lo, hi);
 }
 
-/** Place for a photo: "Lisbon, Portugal" / "Lisbon" / "Portugal" / "". Names come from Immich as-is. */
-export function placeLabel(asset: Pick<BookAsset, 'city' | 'country'> | undefined): string {
+/** Place for a photo: "Lisbon, Portugal" / "Lisbon" / "Portugal" / "". Cities come from Immich as-is, countries follow the locale. */
+export function placeLabel(asset: Pick<BookAsset, 'city' | 'country'> | undefined, locale: Locale = 'en'): string {
   if (!asset) return '';
-  return [asset.city, asset.country].filter((s): s is string => Boolean(s && s.trim())).join(', ');
+  return [asset.city, asset.country && countryNameIn(locale, asset.country)].filter((s): s is string => Boolean(s && s.trim())).join(', ');
+}
+
+/** The Immich description of the first photo that has one, or "". */
+export function describedCaption(assets: readonly (BookAsset | undefined)[]): string {
+  return assets.find((a) => a?.description?.trim())?.description?.trim() ?? '';
 }
 
 /**
@@ -35,13 +40,27 @@ export function placeLabel(asset: Pick<BookAsset, 'city' | 'country'> | undefine
  * first photo that has one, else "Place · Date" of the first photo.
  */
 export function autoCaption(assets: readonly (BookAsset | undefined)[], locale: Locale = 'en'): string {
-  const present = assets.filter((a): a is BookAsset => a !== undefined);
-  const described = present.find((a) => a.description && a.description.trim());
-  if (described?.description) return described.description.trim();
-  const first = present[0];
+  const described = describedCaption(assets);
+  if (described) return described;
+  const first = assets.find((a) => a !== undefined);
   if (!first) return '';
-  const parts = [placeLabel(first), formatTakenDate(first.takenAt, locale)].filter(Boolean);
+  const parts = [placeLabel(first, locale), formatTakenDate(first.takenAt, locale)].filter(Boolean);
   return parts.join(' · ');
+}
+
+/**
+ * The small label printed with one photo (theme.photoLabels): "12. Mai 2024 · Lissabon, Portugal".
+ * Gives up the country, then the long date, then the place when the photo is too narrow (`maxChars`).
+ */
+export function photoLabel(asset: BookAsset | undefined, labels: PhotoLabels | undefined, locale: Locale = 'en', maxChars = Infinity): string {
+  if (!asset || !labels || labels === 'none') return '';
+  const long = formatTakenDate(asset.takenAt, locale);
+  const short = long ? formatShortDateIn(locale, asset.takenAt, true) : '';
+  const place = labels === 'place' ? placeLabel(asset, locale) : '';
+  const town = labels === 'place' ? asset.city?.trim() || place : '';
+  const join = (...parts: string[]) => parts.filter(Boolean).join(' · ');
+  const variants = [join(long, place), join(long, town), join(short, town), long, short].filter(Boolean);
+  return variants.find((v) => v.length <= maxChars) ?? variants[variants.length - 1] ?? '';
 }
 
 /** "182 photographs" / "182 Fotografien" */

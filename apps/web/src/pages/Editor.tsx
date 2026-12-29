@@ -1321,7 +1321,7 @@ function Editor({ book, assets, format, theme }: EditorProps) {
                   <div className="small" style={{ lineHeight: 1.5, minWidth: 0 }}>
                     <div style={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{selectedAsset.fileName ?? selectedAsset.id}</div>
                     <div className="muted">
-                      {[formatTakenDate(selectedAsset.takenAt), placeLabel(selectedAsset)].filter(Boolean).join(' · ') || 'No date or place'}
+                      {[formatTakenDate(selectedAsset.takenAt, book.locale), placeLabel(selectedAsset, book.locale)].filter(Boolean).join(' · ') || 'No date or place'}
                     </div>
                     <div className="muted">
                       {selectedAsset.width && selectedAsset.height ? `${selectedAsset.width} × ${selectedAsset.height}` : 'Size unknown'}

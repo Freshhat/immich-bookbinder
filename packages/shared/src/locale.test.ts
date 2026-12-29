@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  countryNameIn,
   dayChapterTitleIn,
   formatDateRangeIn,
   formatDateTimeIn,
@@ -57,5 +58,14 @@ describe('locale', () => {
     expect(photographsLabelIn('en', 182)).toBe('182 photographs');
     expect(photographsLabelIn('de', 182)).toBe('182 Fotografien');
     expect(photographsLabelIn('de', 1)).toBe('1 Fotografie');
+  });
+
+  it('names countries in the language of the book and leaves unknown names alone', () => {
+    expect(countryNameIn('en', 'Germany')).toBe('Germany');
+    expect(countryNameIn('de', 'Germany')).toBe('Deutschland');
+    expect(countryNameIn('de', 'United States of America')).toBe('Vereinigte Staaten');
+    expect(countryNameIn('de', 'Egypt')).toBe('Ägypten');
+    expect(countryNameIn('de', 'Türkiye')).toBe('Türkei');
+    expect(countryNameIn('de', 'Atlantis')).toBe('Atlantis');
   });
 });
