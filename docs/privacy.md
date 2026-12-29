@@ -29,17 +29,11 @@ SameSite=Lax cookie (`secure: auto` — HTTPS when the request came over HTTPS).
 | Lulu (`api.lulu.com` / `api.sandbox.lulu.com`) | order payloads, PDF URLs, webhook registration; PDFs are fetched by Lulu from the export token URL | only while ordering | `Settings -> Lulu` |
 | Your ntfy topic / Gotify server / your webhook URL | notification JSON (book title, status, links) | only when configured | `Settings -> Notifications` |
 | Anthropic | thumbnails only, with your own API key, only for the AI features you start | only when enabled | `Settings -> AI` |
-| Google Fonts (`fonts.googleapis.com` / `fonts.gstatic.com`) | CSS + font files for the PDF render fonts (Newsreader, Source Serif 4, Manrope) | PDF renders, if enabled | `WEB_FONTS=false` disables this completely |
 
 There is **no telemetry, no analytics, no update check, no "phone home" of any kind**. The only
 outbound HTTP calls in the server code are the rows above (grep-verifiable: `apps/server/src` contains
-no other hard-coded hosts). The admin UI in the browser additionally loads its own UI font
-(Instrument Sans, JetBrains Mono) from Google Fonts via `index.html`; the book display fonts are
-only fetched by the PDF renderer.
-
-To run fully offline except for Immich: set `WEB_FONTS=false` and remove the font `<link>`s from
-`apps/web/index.html` (or serve behind a network without internet). Renders then use the system
-serif/sans fallbacks.
+no other hard-coded hosts; `node scripts/check-egress.mjs` checks this). All fonts ship with the app:
+neither the interface nor the PDF renderer loads anything from a font service.
 
 ## What the public viewer exposes
 
@@ -63,7 +57,7 @@ serif/sans fallbacks.
 - All API bodies and responses are validated with zod schemas; path parameters are length-checked
   token regexes where tokens are involved.
 - Dependencies are pinned through `pnpm-lock.yaml` with security overrides in
-  `pnpm-workspace.yaml`; `pnpm audit` is part of the release checklist (see the M8 commit).
+  `pnpm-workspace.yaml`.
 
 ## Reporting
 

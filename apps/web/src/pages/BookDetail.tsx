@@ -1,6 +1,7 @@
 import { memo, useMemo } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { FORMAT_PRESETS, formatIsoRange, hasCover, targetPhotosFor, type Book, type BookAsset, type SelectionSource } from '@bookbinder/shared';
+import { uiLocale } from '../i18n/locale.ts';
 import { dateRangeLabel, PageView, bookMetaFor, toSpreads } from '@bookbinder/pages';
 import { PageHeader } from '../components/Shell.tsx';
 import { Button, Chip, LinkButton, Note, Skeleton } from '../components/ui.tsx';
@@ -318,7 +319,7 @@ export function BookDetailPage() {
                   {photoList.length > 0 ? (
                     <>
                       {formatNumber(placedCount)} placed of {pluralize(photoList.length, 'photo')}
-                      {photoList.length ? <span className="muted"> · {dateRangeLabel(photoList)}</span> : null}
+                      {photoList.length ? <span className="muted"> · {dateRangeLabel(photoList, uiLocale())}</span> : null}
                     </>
                   ) : (
                     <span className="muted">not fetched yet</span>

@@ -7,7 +7,7 @@ const walk = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if
 roots.forEach(walk);
 const allowed = new Set([
   'api.lulu.com', 'api.sandbox.lulu.com', 'developers.lulu.com', 'developers.sandbox.lulu.com',
-  'fonts.googleapis.com', 'fonts.gstatic.com', 'ntfy.sh',
+  'ntfy.sh',
   'render.bookbinder.local', // intercepted by Playwright, never leaves the machine
   'www.w3.org', // SVG xmlns, never fetched
   // examples/comments/tests and user-configured URLs below are not hard-coded destinations:

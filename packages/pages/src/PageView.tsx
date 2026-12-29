@@ -222,7 +222,7 @@ export function textFor(template: Template, slot: SlotSpec, content: SlotContent
   if (template.id === COLOPHON_TEMPLATE_ID) {
     if (slot.id === 'qr-label') return meta.shareUrl ? (locale === 'de' ? 'Dieses Buch online ansehen' : 'See this book online') : '';
     if (slot.id === 'qr-url') return meta.shareUrl ? displayUrl(meta.shareUrl) : '';
-    if (slot.id === 'credits') return [meta.title, photographsLabel(meta.photoCount, locale), 'made with immich-bookbinder'].filter(Boolean).join(' · ');
+    if (slot.id === 'credits') return [meta.title, photographsLabel(meta.photoCount, locale), locale === 'de' ? 'erstellt mit immich-bookbinder' : 'made with immich-bookbinder'].filter(Boolean).join(' · ');
     if (slot.id === 'date') return meta.dateRange;
     return '';
   }

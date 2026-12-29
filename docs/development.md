@@ -36,6 +36,13 @@ Rendering needs Playwright's Chromium headless shell. The Docker image includes 
 corepack pnpm --filter @bookbinder/server exec playwright install chromium-headless-shell
 ```
 
+## Languages
+
+- **Printed books** use `packages/shared/src/locale.ts`; every book carries its own `locale`.
+- **The interface** is written in English. The web app has its own JSX runtime (`apps/web/src/i18n/jsx`, set in `vite.config.ts`) that looks every text and every `title`, `placeholder`, `aria-label` and `alt` up in `apps/web/src/i18n/de.txt` while rendering. Server messages go through the same file, so the server stays English.
+- A line is `English ⇒ German`; `{0}` is any text or element, `{0#}` a number, `{0|Foto|Fotos}` a plural. A text without a line shows in English. After changing an English text, change its line too.
+- `packages/pages` names React's own runtime, so book pages never pass through the dictionary.
+
 ## Working without Immich, Lulu or Claude
 
 A small stand-in with generated photos serves everything the app calls:

@@ -67,14 +67,13 @@ export function translateProps(type: unknown, props: Record<string, unknown>): R
     if (next === props) next = { ...props };
     next[key] = value;
   };
-  if (typeof type === 'string') {
-    if (VERBATIM.has(type)) return props;
-    for (const key of TEXT_PROPS) {
-      const v = props[key];
-      const hit = typeof v === 'string' ? lookupText(v) : undefined;
-      if (hit !== undefined) set(key, hit);
-    }
+  // On components too: a router Link hands its title on to an element this runtime never sees.
+  for (const key of TEXT_PROPS) {
+    const v = props[key];
+    const hit = typeof v === 'string' ? lookupText(v) : undefined;
+    if (hit !== undefined) set(key, hit);
   }
+  if (typeof type === 'string' && VERBATIM.has(type)) return next;
   const { children } = props;
   if (typeof children === 'string') {
     const hit = lookupText(children);

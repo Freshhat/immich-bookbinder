@@ -742,9 +742,9 @@ Lay the book out again from the current picks? Your page edits will be replaced.
 {0#} of {1#} picked ⇒ {0} von {1} ausgewählt
 Refetch ⇒ Neu laden
 Fetch the album again from Immich, then score anything new and pick again ⇒ Album erneut aus Immich laden, Neues bewerten und neu auswählen
-Re-run selection ⇒ Auswahl neu starten
+Re-run selection ⇒ Neu auswählen
 Score and pick again with the current weights ⇒ Mit der aktuellen Gewichtung neu bewerten und auswählen
-Reset my picks ({0#}) ⇒ Meine Auswahl zurücksetzen ({0})
+Reset my picks ({0#}) ⇒ Zurücksetzen ({0})
 Reset all {0#} manual keeps/removals back to the automatic decisions? ⇒ Alle {0} eigenen Entscheidungen auf die automatischen zurücksetzen?
 Reset all {0#} of your manual keeps/removals to the automatic decision ⇒ Alle {0} eigenen Entscheidungen auf die automatischen zurücksetzen
 No manual decisions to reset ⇒ Keine eigenen Entscheidungen zum Zurücksetzen
@@ -1045,3 +1045,39 @@ Selection run not found ⇒ Auswahl nicht gefunden
 Share not found ⇒ Link nicht gefunden
 Book was deleted ⇒ Das Buch wurde gelöscht
 {0#} example photo{1} of {2} could not be used for a similarity search (deleted, or not an image). ⇒ {0} {0|Beispielfoto|Beispielfotos} von {2} {0|konnte|konnten} nicht für die Ähnlichkeitssuche genutzt werden (gelöscht oder kein Bild).
+photos in {0#} albums ⇒ Fotos in {0} Alben
+photos in {0#} album ⇒ Fotos in {0} Album
+photo in {0#} album ⇒ Foto in {0} Album
+Square {0} in (Lulu) ⇒ Quadratisch {0} Zoll (Lulu)
+Small square {0} in (Lulu) ⇒ Klein quadratisch {0} Zoll (Lulu)
+US Letter {0} in (Lulu) ⇒ US Letter {0} Zoll (Lulu)
+US Letter landscape {0} in (Lulu) ⇒ US Letter quer {0} Zoll (Lulu)
+Landscape {0} in (Lulu) ⇒ Querformat {0} Zoll (Lulu)
+no frame ⇒ kein Rahmen
+hairline ⇒ Haarlinie
+soft shadow ⇒ weicher Schatten
+paper mat ⇒ Passepartout
+All photos ⇒ Alle Fotos
+Favourites always in ⇒ Favoriten immer dabei
+By place (automatic) ⇒ Nach Ort (automatisch)
+By day (automatic) ⇒ Nach Tag (automatisch)
+Map of the chapter's photos on each opener ⇒ Karte der Fotos auf jedem Kapitelanfang
+with {0#} chapters ⇒ mit {0} Kapiteln
+{0} · {1#} picked of {2#} ⇒ {0} · {1} von {2} ausgewählt
+{0}, score {1}, in ⇒ {0}, Wertung {1}, dabei
+{0}, score {1}, out ⇒ {0}, Wertung {1}, nicht dabei
+Spread {0#}, page {1#} ⇒ Doppelseite {0}, Seite {1}
+Spread {0#}, pages {1} ⇒ Doppelseite {0}, Seiten {1}
+Spread {0#}, pages {1}, opens {2} ⇒ Doppelseite {0}, Seiten {1}, Kapitel {2}
+Spread {0#} of {1#} · page {2} ⇒ Doppelseite {0} von {1} · Seite {2}
+Spread {0#} of {1#} · pages {2} ⇒ Doppelseite {0} von {1} · Seiten {2}
+Spread {0#}, cover ⇒ Doppelseite {0}, Umschlag
+page {0#} ⇒ Seite {0}
+pages {0} ⇒ Seiten {0}
+Aesthetic ⇒ Ästhetik
+Collapse near-duplicates ⇒ Ähnliche Fotos zusammenfassen
+Skip blurry ⇒ Unscharfe weglassen
+Spread across days ⇒ Über die Tage verteilen
+slightly soft ⇒ etwas unscharf
+visibly soft ⇒ sichtbar unscharf
+{0} · Review picks ⇒ {0} · Auswahl prüfen

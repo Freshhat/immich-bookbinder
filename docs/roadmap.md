@@ -14,4 +14,5 @@ What has been built, and what comes next. How a milestone is specified and deliv
 | M6 designer | Free-form slots, text boxes, snapping, undo/redo, keyboard navigation, cover designer | done |
 | M7 optional AI + polish | Claude captions/titles/best-of-burst (opt-in, bring your own key, thumbnails only), pet as smart query, themes, map pages, QR colophon, notifications, plus the items earlier milestones deferred: tray drag-and-drop, multi-selection, rotation snapping, cover safety check, Lulu webhooks, order import, several books per order, auto preview on share | done |
 | F1 CEWE (fork) | Every CEWE FOTOBUCH as a format from CEWE's template generator data: metric sizes, 26 + 4n pages, spine-side bleed cut, cover from the spine table, PDF 1.3 with transparency flattened, upload card; captioned-only selection rule | done |
-| F2 German | German interface and printed pages (dates, quotes, hyphenation); more selection filters (whole library, Immich likes) | next |
+| F2 German | German printed pages (dates, chapter titles, countries) and interface (`apps/web/src/i18n`); date and place under every photo as a per-book choice | done |
+| F3 | German hyphenation; more selection filters (whole library, Immich likes); the remaining Lulu order texts in German | next |

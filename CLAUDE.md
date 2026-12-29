@@ -101,6 +101,8 @@ The image is checked end to end by `apps/server/src/test/smoke-image.ts` (CI run
   go through `pageSlots(page)` / `effectiveSlots(templateId, slots)` so hand-placed frames and
   ad-hoc boxes (M6) count. Edits that rebuild a `SlotContent` must keep `frame`, `role` and `style`
   (use `omitKeys` in `apps/web/src/lib/designer.ts`, never re-create the object from scratch).
+- **Interface texts are English in the code, German in `apps/web/src/i18n/de.txt`** (see `docs/development.md`, Languages). A new or changed text needs its line there. The language is `uiLocale()`; books carry their own `locale`.
+- **Photo labels** (`theme.photoLabels`) are drawn by `slotLabel` in `PageView`: a strip inside the slot, or a solid tag on bleed photos (PDF 1.3 has no transparency).
 - **Formatting.** There is no formatter and the repo is never mass-formatted. Match the surrounding style (single quotes, semicolons, 110 columns) by hand.
 - **Dependencies.** Few, and native ones must ship linux/amd64 + arm64 prebuilds (Docker installs
   without a compiler). `better-sqlite3` and `playwright` stay `false` in `allowBuilds`. Playwright is

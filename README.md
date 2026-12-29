@@ -4,7 +4,7 @@
 
 It is for people who host their own photos and want a book on the shelf without sorting thousands of pictures by hand, or uploading them all to a photo service.
 
-**Status:** ready to use. The interface is in English; German is next on the [roadmap](docs/roadmap.md).
+**Status:** ready to use. The interface and the printed books are available in English and German.
 
 ## From library to book
 
@@ -19,6 +19,7 @@ It is for people who host their own photos and want a book on the shelf without 
 - **Finds trips for you.** It spots your days away from home from dates and places, and suggests them as books.
 - **Picks the good ones.** Blurred shots and near-duplicates drop out, and the choice is spread across days and places, so 3,600 holiday photos still fit in one book. [How photos are picked](docs/selection.md)
 - **Lays out a real book.** Chapters by place, opening spreads, optional maps, and crops that keep faces in the picture. Choose from three themes.
+- **Dates and places on the page.** Print the date, or date and place, small under every photo, or leave it out.
 - **Lets you take over.** Swap, crop, move and rotate photos, add text, and design any page or the cover by hand, with undo.
 - **Makes PDFs that print shops accept.** All 46 CEWE FOTOBUCH products, Lulu hardcovers, or your own printer. Fonts are embedded, photos are sized for 300 ppi, and a check warns you before you order. [Print details](docs/print-specs.md)
 - **Helps you order.** For CEWE, it names the product and gives you the two PDFs to upload. Lulu orders are quoted, placed and tracked in the app; you pay on lulu.com.
@@ -56,6 +57,6 @@ Now choose **New book**. To order from Lulu or share outside your home, the app 
 
 ## Credits and licence
 
-This is a fork of [kcb064/immich-bookbinder](https://github.com/kcb064/immich-bookbinder), which built the app; the fork adds the CEWE formats. The idea was proven by [ch1bo/immich-book](https://github.com/ch1bo/immich-book) ([why this is a separate project](docs/development.md#why-not-build-on-immich-book)).
+This is a fork of a fork of [kcb064/immich-bookbinder](https://github.com/kcb064/immich-bookbinder), which built the app; that fork, by [gymnae](https://github.com/gymnae/immich-bookbinder), adds the CEWE formats. This version adds the German books, page reordering and better near-duplicate detection by [tvonessen](https://github.com/tvonessen/immich-bookbinder), a German interface and photo labels. The idea was proven by [ch1bo/immich-book](https://github.com/ch1bo/immich-book) ([why this is a separate project](docs/development.md#why-not-build-on-immich-book)).
 
 Licensed under [AGPL-3.0-only](LICENSE). The bundled fonts are under the [SIL Open Font License](packages/pages/fonts/README.md).

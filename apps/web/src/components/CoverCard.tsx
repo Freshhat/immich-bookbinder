@@ -98,7 +98,7 @@ export function CoverCard({ book, assets }: { book: Book; assets: BookAsset[] })
         <div className="stack" style={{ gap: 10 }}>
           <div className="row row--between">
             <span className="small muted">{heroId ? (assetMap.get(heroId)?.fileName ?? 'Photo') : 'No photo'}</span>
-            <div className="row" style={{ gap: 6 }}>
+            <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
               <Button size="sm" variant="ghost" icon="image" onClick={() => setPicking((p) => !p)}>
                 {picking ? 'Close' : 'Change photo'}
               </Button>
