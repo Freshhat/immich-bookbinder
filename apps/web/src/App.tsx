@@ -14,7 +14,7 @@ import { SettingsPage } from './pages/Settings.tsx';
 import { ViewerPage } from './pages/Viewer.tsx';
 import { NotFoundPage } from './pages/NotFound.tsx';
 import { isApiError } from './lib/api.ts';
-import { LocaleProvider } from './lib/locale.tsx';
+import { useUiLocale } from './i18n/locale.ts';
 
 export const queryClient = new QueryClient({
   defaultOptions: {
@@ -58,11 +58,11 @@ export const router = createBrowserRouter([
 ]);
 
 export function App() {
+  const locale = useUiLocale();
   return (
     <QueryClientProvider client={queryClient}>
-      <LocaleProvider>
-        <RouterProvider router={router} />
-      </LocaleProvider>
+      {/* Texts are translated while rendering, so a new language draws everything again. */}
+      <RouterProvider key={locale} router={router} />
     </QueryClientProvider>
   );
 }

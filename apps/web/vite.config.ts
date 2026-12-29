@@ -1,9 +1,12 @@
 /// <reference types="vitest/config" />
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  plugins: [react()],
+  // The app's own JSX runtime translates the interface (src/i18n).
+  plugins: [react({ jsxImportSource: '@bookbinder/i18n' })],
+  resolve: { alias: { '@bookbinder/i18n': fileURLToPath(new URL('./src/i18n/jsx', import.meta.url)) } },
   server: {
     port: 5173,
     proxy: {

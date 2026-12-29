@@ -1,4 +1,4 @@
-import { DEFAULT_AI_MODEL, DEFAULT_LOCALE, ImmichConnectionInput, NotificationEvents, NotifyKind, SavedPet, ShippingAddress, type AiSettingsInput, type LuluEnv, type Locale, type NotificationSettingsInput, type NotificationSettingsView, type SettingsView } from '@bookbinder/shared';
+import { DEFAULT_AI_MODEL, ImmichConnectionInput, NotificationEvents, NotifyKind, SavedPet, ShippingAddress, normalizeLocale, type AiSettingsInput, type LuluEnv, type Locale, type NotificationSettingsInput, type NotificationSettingsView, type SettingsView } from '@bookbinder/shared';
 import { z } from 'zod';
 import { eq } from 'drizzle-orm';
 import type { SecretBox } from './crypto.js';
@@ -215,10 +215,10 @@ export class SettingsStore {
     this.delete(SettingKeys.notifyKind, SettingKeys.notifyUrl, SettingKeys.notifyToken, SettingKeys.notifyEvents);
   }
 
-  /** The UI locale of the admin app (M8); stored, default 'en'. */
-  getUiLocale(): Locale {
+  /** The UI locale of the admin app (M8). Undefined until someone chooses one: the browser's language counts until then. */
+  getUiLocale(): Locale | undefined {
     const raw = this.get(SettingKeys.uiLocale);
-    return raw === 'de' ? 'de' : DEFAULT_LOCALE;
+    return raw === undefined ? undefined : normalizeLocale(raw);
   }
 
   setUiLocale(locale: Locale): void {
@@ -233,8 +233,9 @@ export class SettingsStore {
     const sandboxKeySet = this.getLuluCredentials('sandbox') !== undefined;
     const productionKeySet = this.getLuluCredentials('production') !== undefined;
     const lastAddress = this.getLastAddress();
+    const locale = this.getUiLocale();
     return {
-      locale: this.getUiLocale(),
+      ...(locale !== undefined ? { locale } : {}),
       immich: {
         ...(immichUrl !== undefined ? { url: immichUrl } : {}),
         apiKeySet: this.get(SettingKeys.immichApiKey) !== undefined,

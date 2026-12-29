@@ -138,8 +138,8 @@ export const NotificationTest = z.object({ ok: z.boolean(), status: z.number().i
 export type NotificationTest = z.infer<typeof NotificationTest>;
 
 export const SettingsView = z.object({
-  /** UI locale of the admin app (M8). */
-  locale: Locale.default('en'),
+  /** UI locale of the admin app (M8); absent until someone chose one (the browser's language counts then). */
+  locale: Locale.optional(),
   immich: z.object({ url: z.string().optional(), apiKeySet: z.boolean() }),
   lulu: z.object({
     /** Which credential pair is active. */

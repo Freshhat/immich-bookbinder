@@ -1,4 +1,5 @@
 import { LOCALES, LOCALE_LABELS, type Locale } from '@bookbinder/shared';
+import { uiLocale } from '../i18n/locale.ts';
 import { Icon } from './Icon.tsx';
 import { Note, Select } from './ui.tsx';
 import { useSaveUiLocale, useSettings } from '../lib/queries.ts';
@@ -8,7 +9,7 @@ import { errorMessage } from '../lib/api.ts';
 export function LocaleSection() {
   const settings = useSettings();
   const save = useSaveUiLocale();
-  const locale: Locale = settings.data?.locale ?? 'en';
+  const locale: Locale = settings.data?.locale ?? uiLocale();
 
   return (
     <section className="card section" aria-labelledby="locale-title">

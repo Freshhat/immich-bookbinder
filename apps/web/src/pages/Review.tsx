@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router';
 import { WEIGHT_PRESETS, isPicked, presetFor, type BookAsset, type Candidate, type ChapterMode, type ChapterSummary, type Reason, type ScoringWeights, type SelectionRules, type SelectionRun } from '@bookbinder/shared';
+import { uiLocale } from '../i18n/locale.ts';
 import { PageHeader } from '../components/Shell.tsx';
 import { Icon } from '../components/Icon.tsx';
 import type { IconName } from '../components/Icon.tsx';
@@ -79,14 +80,14 @@ const dayKey = (takenAt: string | undefined): string => (takenAt ? takenAt.slice
 function dayTitle(day: string): string {
   if (day === 'undated') return 'Undated';
   const d = new Date(`${day}T00:00:00Z`);
-  return Number.isNaN(d.getTime()) ? day : d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  return Number.isNaN(d.getTime()) ? day : d.toLocaleDateString(uiLocale() === 'de' ? 'de-DE' : undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 }
 
 function takenLabel(takenAt: string | undefined): string {
   if (!takenAt) return 'Unknown date';
   const d = new Date(takenAt);
   if (Number.isNaN(d.getTime())) return takenAt;
-  return d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'UTC' });
+  return d.toLocaleString(uiLocale() === 'de' ? 'de-DE' : undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'UTC' });
 }
 
 function isAlternate(c: Candidate): boolean {

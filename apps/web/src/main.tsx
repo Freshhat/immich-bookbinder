@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
+import { translateDialogs } from './i18n/translate.ts';
 // Book and UI faces: the editor draws real pages with the same fonts the PDF uses.
 import '@bookbinder/pages/fonts.css';
 import './styles/tokens.css';
@@ -14,6 +15,7 @@ import './styles/viewer.css';
 const rootEl = document.getElementById('root');
 if (!rootEl) throw new Error('Missing #root element');
 
+translateDialogs();
 createRoot(rootEl).render(
   <StrictMode>
     <App />

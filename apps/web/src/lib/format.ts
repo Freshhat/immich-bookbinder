@@ -1,8 +1,9 @@
 import { CEWE_FAMILIES, FORMAT_PRESETS, ceweProduct, formatDateRangeIn, formatDateTimeIn, formatMoneyIn, formatNumberIn, resolveTheme } from '@bookbinder/shared';
 import type { Book, BookFormat, BookStatus, CoverGeometry, LuluBinding, Locale, OrderStatus, Theme, ThemeOverrides } from '@bookbinder/shared';
+import { uiLocale } from '../i18n/locale.ts';
 
-/** UI locale passed in by callers (M8); defaults to English so existing call sites stay stable. */
-export const formatNumber = (n: number | undefined | null, locale: Locale = 'en'): string =>
+/** Formatters follow the interface language unless a caller names another one. */
+export const formatNumber = (n: number | undefined | null, locale: Locale = uiLocale()): string =>
   n === undefined || n === null ? '—' : formatNumberIn(locale, n);
 
 /** "8.5 × 8.5 in" (or "20,5 × 20,5 cm" for CEWE) for a format id; falls back to the raw id when unknown. */
@@ -112,7 +113,7 @@ export const ORDER_STATUS_TONES: Record<OrderStatus, ChipTone> = {
 };
 
 /** "12.34 USD" / "12,34 USD" from Lulu's decimal strings; the currency code stays visible because Lulu prices in several. */
-export function formatMoney(amount: string | number | undefined, currency: string | undefined, locale: Locale = 'en'): string {
+export function formatMoney(amount: string | number | undefined, currency: string | undefined, locale: Locale = uiLocale()): string {
   return formatMoneyIn(locale, amount, currency);
 }
 
@@ -131,18 +132,18 @@ function parseDate(s: string | null | undefined): Date | undefined {
   return Number.isNaN(d.getTime()) ? undefined : d;
 }
 
-export function formatDate(s: string | null | undefined, locale: Locale = 'en'): string {
+export function formatDate(s: string | null | undefined, locale: Locale = uiLocale()): string {
   const d = parseDate(s);
   if (!d) return '—';
   return new Intl.DateTimeFormat(locale === 'de' ? 'de-DE' : undefined, { year: 'numeric', month: 'short', day: 'numeric' }).format(d);
 }
 
-export function formatDateTime(s: string | null | undefined, locale: Locale = 'en'): string {
+export function formatDateTime(s: string | null | undefined, locale: Locale = uiLocale()): string {
   return formatDateTimeIn(locale, s);
 }
 
 /** Locale-aware range, e.g. "May 12 – 21, 2026" (en) or "12.–21. Mai 2026" (de); a single date when one end is missing, "" when both are. */
-export function formatDateRange(start: string | null | undefined, end: string | null | undefined, locale: Locale = 'en'): string {
+export function formatDateRange(start: string | null | undefined, end: string | null | undefined, locale: Locale = uiLocale()): string {
   if (!start && !end) return '';
   return formatDateRangeIn(locale, start ?? undefined, end ?? undefined);
 }
@@ -153,7 +154,7 @@ export function compactUrl(url: string | undefined): string {
   return url.replace(/^https?:\/\//, '').replace(/\/+$/, '');
 }
 
-export function pluralize(n: number, one: string, many = `${one}s`, locale: Locale = 'en'): string {
+export function pluralize(n: number, one: string, many = `${one}s`, locale: Locale = uiLocale()): string {
   return `${formatNumber(n, locale)} ${n === 1 ? one : many}`;
 }
 

@@ -1,0 +1,1047 @@
+# English text ⇒ German text. One entry per line; see i18n/translate.ts for the rules.
+# {0} any text or element · {0#} a number · {0|Foto|Fotos} on the right: plural by the number in {0}
+# --- Navigation, frame ---
+Books ⇒ Bücher
+New book ⇒ Neues Buch
+People & pets ⇒ Personen & Tiere
+Orders ⇒ Bestellungen
+Settings ⇒ Einstellungen
+Checking Immich connection ⇒ Immich-Verbindung wird geprüft
+Checking Immich… ⇒ Immich wird geprüft …
+Settings unavailable ⇒ Einstellungen nicht verfügbar
+Immich not configured ⇒ Immich nicht eingerichtet
+Add your server URL and API key ⇒ Server-Adresse und API-Key eintragen
+Connection failed ⇒ Verbindung fehlgeschlagen
+Immich unreachable ⇒ Immich nicht erreichbar
+Immich connected ⇒ Immich verbunden
+{0#} photos ⇒ {0} Fotos
+{0#} photo ⇒ {0} Foto
+Photo count unavailable ⇒ Anzahl der Fotos nicht verfügbar
+{0#} people ⇒ {0} Personen
+· {0#} people ⇒ · {0} Personen
+{0#} photos · {1#} people ⇒ {0} Fotos · {1} Personen
+{0#} permission{1} missing ⇒ {0} {0|Berechtigung fehlt|Berechtigungen fehlen}
+Primary ⇒ Hauptnavigation
+Bookbinder home ⇒ Bookbinder-Startseite
+Main ⇒ Hauptbereich
+{0} is coming soon ⇒ {0} kommt bald
+soon ⇒ bald
+Sign out ⇒ Abmelden
+Loading… ⇒ Wird geladen …
+Server unavailable ⇒ Server nicht erreichbar
+{0}. Make sure the Bookbinder server is running, then reload. ⇒ {0}. Prüfe, ob der Bookbinder-Server läuft, und lade die Seite neu.
+Source ⇒ Quelle
+Refine ⇒ Verfeinern
+Size & style ⇒ Format & Stil
+Review ⇒ Prüfen
+Steps ⇒ Schritte
+Hide value ⇒ Wert verbergen
+Show value ⇒ Wert anzeigen
+Something went wrong ⇒ Etwas ist schiefgegangen
+Request failed ({0}) ⇒ Anfrage fehlgeschlagen ({0})
+Bad request ⇒ Ungültige Anfrage
+Bad Request ⇒ Ungültige Anfrage
+Not signed in ⇒ Nicht angemeldet
+Login required ⇒ Anmeldung erforderlich
+Not allowed ⇒ Nicht erlaubt
+Not found ⇒ Nicht gefunden
+Not Found ⇒ Nicht gefunden
+The server could not reach Immich ⇒ Der Server konnte Immich nicht erreichen
+Could not reach the Bookbinder server ⇒ Der Bookbinder-Server ist nicht erreichbar
+Close ⇒ Schließen
+Cancel ⇒ Abbrechen
+Save ⇒ Speichern
+Saved ⇒ Gespeichert
+Saving… ⇒ Wird gespeichert …
+Discard ⇒ Verwerfen
+Delete ⇒ Löschen
+Remove ⇒ Entfernen
+Edit ⇒ Bearbeiten
+Open ⇒ Öffnen
+Copy ⇒ Kopieren
+Copied ⇒ Kopiert
+Reset ⇒ Zurücksetzen
+Apply ⇒ Übernehmen
+Show ⇒ Anzeigen
+Hide ⇒ Ausblenden
+Optional ⇒ Optional
+Name ⇒ Name
+Search ⇒ Suche
+Done ⇒ Fertig
+Failed ⇒ Fehlgeschlagen
+Error ⇒ Fehler
+Status ⇒ Status
+Next ⇒ Weiter
+Previous ⇒ Zurück
+Back ⇒ Zurück
+Continue ⇒ Weiter
+Try again ⇒ Erneut versuchen
+Could not save: {0} ⇒ Speichern fehlgeschlagen: {0}
+Could not remove: {0} ⇒ Entfernen fehlgeschlagen: {0}
+Could not delete: {0} ⇒ Löschen fehlgeschlagen: {0}
+Could not start: {0} ⇒ Start fehlgeschlagen: {0}
+Could not update: {0} ⇒ Aktualisieren fehlgeschlagen: {0}
+Save failed: {0} ⇒ Speichern fehlgeschlagen: {0}
+# --- Claude features ---
+Captions & chapter titles ⇒ Bildtexte & Kapiteltitel
+Captions & titles ⇒ Bildtexte & Titel
+Best of burst ⇒ Bestes Serienbild
+Best of burst{0} ⇒ Bestes Serienbild{0}
+Foreword ⇒ Vorwort
+off ⇒ aus
+on · {0} ⇒ an · {0}
+kept the foreword you typed ⇒ dein eigenes Vorwort wurde behalten
+Replace the foreword on the title page with a new one from Claude? ⇒ Vorwort auf der Titelseite durch ein neues von Claude ersetzen?
+Optional captions, chapter titles, burst picks and a foreword, written by Claude with your own API key. Only small thumbnails, dates and places are sent. {0} ⇒ Optional: Bildtexte, Kapiteltitel, Serienbild-Auswahl und ein Vorwort, geschrieben von Claude mit deinem eigenen API-Key. Gesendet werden nur kleine Vorschaubilder, Daten und Orte. {0}
+Turn it on in Settings. ⇒ In den Einstellungen einschalten.
+Writes only where you typed nothing; every job lists its tokens and estimated cost. Only thumbnails, dates and places leave this server. Captions go on pages whose layout has a caption line (matted photo, hero with strip, contact sheet); chapter titles on every opener. ⇒ Schreibt nur dort, wo du nichts eingetragen hast; jeder Auftrag zeigt Tokens und geschätzte Kosten. Nur Vorschaubilder, Daten und Orte verlassen diesen Server. Bildtexte kommen auf Seiten mit Textzeile, Kapiteltitel auf jeden Kapitelanfang.
+Lay out the book first ⇒ Erst das Buch anordnen
+One caption per page with a caption slot, plus chapter titles ⇒ Ein Bildtext je Seite mit Textfeld, dazu Kapiteltitel
+No bursts of three or more frames in the selection ⇒ Keine Serien mit drei oder mehr Bildern in der Auswahl
+Judge {0} burst{1} of three or more frames ⇒ {0} {0|Serie|Serien} mit drei oder mehr Bildern bewerten
+A short paragraph for the title page from the book’s places and dates ⇒ Ein kurzer Absatz für die Titelseite aus Orten und Daten des Buchs
+Estimated spend on this book so far: ≈{0} (list prices; your invoice is what counts). ⇒ Bisher geschätzte Kosten für dieses Buch: ≈{0} (Listenpreise; maßgeblich ist deine Rechnung).
+Turn Claude features off and forget the API key? ⇒ Claude-Funktionen ausschalten und den API-Key löschen?
+Optional: Claude writes captions and chapter titles, picks the best frame of a burst and drafts a foreword, with your own Anthropic API key. Nothing runs until you ask for it on a book page; only small thumbnails, dates and place names are sent, never originals. Every job shows its tokens and estimated cost. {0} ⇒ Optional: Claude schreibt Bildtexte und Kapiteltitel, wählt das beste Bild einer Serie und entwirft ein Vorwort, mit deinem eigenen Anthropic-API-Key. Nichts läuft, bevor du es auf einer Buchseite startest; gesendet werden nur kleine Vorschaubilder, Daten und Ortsnamen, nie Originale. Jeder Auftrag zeigt Tokens und geschätzte Kosten. {0}
+What is sent and when ⇒ Was wann gesendet wird
+Enable Claude features ⇒ Claude-Funktionen einschalten
+on: the buttons appear on every book page. ⇒ an: Die Schaltflächen erscheinen auf jeder Buchseite.
+off: nothing is ever sent to Anthropic. ⇒ aus: Es wird nie etwas an Anthropic gesendet.
+API key ⇒ API-Key
+A key is saved. Paste a new one to replace it. ⇒ Ein Key ist gespeichert. Zum Ersetzen einen neuen einfügen.
+From console.anthropic.com; stored encrypted on the server and never shown again. ⇒ Von console.anthropic.com; wird verschlüsselt auf dem Server gespeichert und nie wieder angezeigt.
+Model ⇒ Modell
+List prices per million tokens (input / output). ⇒ Listenpreise je Million Tokens (Eingabe / Ausgabe).
+{0} (older model) ⇒ {0} (älteres Modell)
+Test key ⇒ Key testen
+Save first ⇒ Erst speichern
+Save a key first ⇒ Erst einen Key speichern
+One tiny request with the saved key ⇒ Eine winzige Anfrage mit dem gespeicherten Key
+Turn off and forget the key ⇒ Ausschalten und Key löschen
+Asking Claude for one word… ⇒ Claude wird um ein Wort gebeten …
+Test failed ⇒ Test fehlgeschlagen
+Claude answered ({0}) ⇒ Claude hat geantwortet ({0})
+Claude did not answer ⇒ Claude hat nicht geantwortet
+# --- CEWE ---
+Order from CEWE ⇒ Bei CEWE bestellen
+PDFs ready ⇒ PDFs fertig
+Render the PDFs ⇒ PDFs erstellen
+Product ⇒ Produkt
+Pages ⇒ Seiten
+{0#} inner pages{1} ⇒ {0} Innenseiten{1}
+· {0} mm spine ⇒ · Rücken {0} mm
+Lay out the book first; CEWE prints 26 to {0} pages in steps of 4. ⇒ Erst das Buch anordnen; CEWE druckt 26 bis {0} Seiten in Viererschritten.
+Render the {0} PDF (inner pages) and the {1} PDF above, after the last change to the book. ⇒ Erstelle oben nach der letzten Änderung am Buch das PDF „{0}“ (Innenseiten) und das PDF „{1}“.
+print ⇒ Druck
+cover ⇒ Umschlag
+Download both: {0} · {1} ⇒ Beide herunterladen: {0} · {1}
+inner pages {0} ⇒ Innenseiten {0}
+inner pages not rendered yet ⇒ Innenseiten noch nicht erstellt
+cover {0} ⇒ Umschlag {0}
+cover not rendered yet ⇒ Umschlag noch nicht erstellt
+Open {0}, choose the same product and {1} pages, and upload the cover and inner-page PDFs. CEWE checks them within about 30 minutes and emails an order confirmation, or a list of what to fix. ⇒ Öffne {0}, wähle dasselbe Produkt mit {1} Seiten und lade die PDFs für Umschlag und Innenseiten hoch. CEWE prüft sie in etwa 30 Minuten und schickt per E-Mail eine Auftragsbestätigung oder eine Liste mit Korrekturen.
+CEWE's PDF upload ⇒ den PDF-Upload von CEWE
+The PDFs follow CEWE's InDesign export rules: PDF 1.3 in sRGB, single pages with 3 mm bleed on the outer edges, the cover sized from CEWE's spine table. CEWE adds a white page with its barcode and logo at the back of the book. ⇒ Die PDFs folgen den InDesign-Exportregeln von CEWE: PDF 1.3 in sRGB, Einzelseiten mit 3 mm Beschnitt an den Außenkanten, Umschlaggröße nach CEWEs Rückentabelle. CEWE fügt am Ende des Buchs eine weiße Seite mit Barcode und Logo an.
+# --- Cover ---
+Cover ⇒ Umschlag
+Home-print formats have no cover: print the interior PDF and bind it yourself. Choose a CEWE or Lulu format for a printed cover. ⇒ Formate für den Heimdruck haben keinen Umschlag: Drucke das Innenseiten-PDF und binde es selbst. Wähle für einen gedruckten Umschlag ein CEWE- oder Lulu-Format.
+The cover is created with the layout: the best photo wraps the book, with the title and dates on the front. ⇒ Der Umschlag entsteht mit der Anordnung: Das beste Foto umschließt das Buch, vorn stehen Titel und Daten.
+Sheet size from Lulu /cover-dimensions/ for this product and page count ⇒ Bogengröße von Lulu für dieses Produkt und diese Seitenzahl
+Estimated from the paper caliper and page count; connect Lulu in Settings and render the cover for exact dimensions ⇒ Geschätzt aus Papierstärke und Seitenzahl; für genaue Maße Lulu in den Einstellungen verbinden und den Umschlag erstellen
+This book predates covers. {0} from the first placed photo. ⇒ Dieses Buch hat noch keinen Umschlag. {0} aus dem ersten platzierten Foto.
+Create one ⇒ Umschlag anlegen
+Photo ⇒ Foto
+No photo ⇒ Kein Foto
+Change photo ⇒ Foto wechseln
+Design ⇒ Gestalten
+Move and resize the photo and texts on the cover sheet ⇒ Foto und Texte auf dem Umschlag verschieben und skalieren
+Cover photo ⇒ Umschlagfoto
+Title ⇒ Titel
+Subtitle ⇒ Untertitel
+Dates of the photos ⇒ Zeitraum der Fotos
+Spine ⇒ Buchrücken
+Hidden: the spine is under {0}. ⇒ Ausgeblendet: Der Rücken ist schmaler als {0}.
+Spine background ⇒ Hintergrund des Rückens
+Paint the spine over the cover photo so the spine text stays readable, or keep the photo showing through. ⇒ Rücken über dem Umschlagfoto einfärben, damit der Text lesbar bleibt, oder das Foto durchscheinen lassen.
+Solid colour ⇒ Vollfarbe
+Semi-transparent ⇒ Halbtransparent
+Spine colour ⇒ Farbe des Rückens
+Opacity ⇒ Deckkraft
+Spine opacity ⇒ Deckkraft des Rückens
+Back cover ⇒ Rückseite
+A few lines for the back. ⇒ Ein paar Zeilen für die Rückseite.
+Could not save the cover: {0} ⇒ Umschlag konnte nicht gespeichert werden: {0}
+Save cover ⇒ Umschlag speichern
+spine {0} mm · CEWE ⇒ Rücken {0} mm · CEWE
+spine {0} in · {1} ⇒ Rücken {0} Zoll · {1}
+est. ⇒ geschätzt
+# --- Crop and design tools ---
+Move the picture inside its box (C) ⇒ Bild im Rahmen verschieben (C)
+Done cropping ⇒ Ausschnitt fertig
+Adjust crop ⇒ Ausschnitt anpassen
+Back to the centred crop ⇒ Zurück zum mittigen Ausschnitt
+Zoom ⇒ Zoom
+Drag the picture to choose what shows; arrows nudge it (Shift: bigger steps). Esc when done. ⇒ Bild ziehen, um den Ausschnitt zu wählen; Pfeiltasten verschieben es (Umschalt: größere Schritte). Esc, wenn fertig.
+Focus {0#}%, {1#}%{2} ⇒ Fokus {0} %, {1} %{2}
+Drag to rotate (snaps to 15°) ⇒ Zum Drehen ziehen (rastet bei 15° ein)
+{0#} × {1#} in ⇒ {0} × {1} Zoll
+Type here ⇒ Hier tippen
+Text ⇒ Text
+Font ⇒ Schrift
+Body face ⇒ Textschrift
+Display face ⇒ Titelschrift
+Size ⇒ Größe
+Alignment ⇒ Ausrichtung
+Align left ⇒ Linksbündig
+Align center ⇒ Zentriert
+Align right ⇒ Rechtsbündig
+Italic ⇒ Kursiv
+Use the template's own style ⇒ Stil der Vorlage verwenden
+Rotate ⇒ Drehen
+Front ⇒ Nach vorn
+Bring to front (]) ⇒ In den Vordergrund (])
+Send to back ([) ⇒ In den Hintergrund ([)
+Duplicate ⇒ Duplizieren
+Duplicate (Ctrl+D) ⇒ Duplizieren (Strg+D)
+Previous / next spread (with nothing selected) ⇒ Vorige / nächste Doppelseite (wenn nichts ausgewählt ist)
+Tab, Enter ⇒ Tab, Enter
+Move focus between slots and select one ⇒ Zwischen Feldern wechseln und eines auswählen
+Shift+click ⇒ Umschalt+Klick
+Add a box to the selection (nudge, restack and delete act on all of them) ⇒ Rahmen zur Auswahl hinzufügen (Verschieben, Stapeln und Löschen gelten für alle)
+Drag from the tray ⇒ Aus der Ablage ziehen
+Drop a photo onto a slot to put it there, or anywhere on the page for a new photo box ⇒ Foto auf einem Feld ablegen, um es dort einzusetzen, oder irgendwo auf der Seite für einen neuen Fotorahmen
+Arrows ⇒ Pfeiltasten
+Nudge the selected slot 0.1 in (Shift: 0.5 in) ⇒ Ausgewähltes Feld um 0,1 Zoll verschieben (Umschalt: 0,5 Zoll)
+Drag ⇒ Ziehen
+Move; handles resize (Alt frees a photo’s aspect, Shift skips snapping); top handle rotates ⇒ Verschieben; Griffe ändern die Größe (Alt löst das Seitenverhältnis, Umschalt schaltet das Einrasten aus); der obere Griff dreht
+Adjust the crop of the selected photo: drag the picture inside its box, arrows nudge it (Shift: more), Esc leaves ⇒ Ausschnitt des gewählten Fotos anpassen: Bild im Rahmen ziehen, Pfeiltasten verschieben es (Umschalt: mehr), Esc beendet
+Bring to front / send to back ⇒ In den Vordergrund / Hintergrund
+Add a text box to the focused page ⇒ Textfeld auf der aktiven Seite hinzufügen
+Ctrl+D ⇒ Strg+D
+Duplicate the selected text box ⇒ Ausgewähltes Textfeld duplizieren
+Remove the selected photo or box ⇒ Ausgewähltes Foto oder Feld entfernen
+Ctrl+Z / Ctrl+Y ⇒ Strg+Z / Strg+Y
+Undo / redo ⇒ Rückgängig / Wiederholen
+Clear the selection, close this list ⇒ Auswahl aufheben, diese Liste schließen
+Show this list ⇒ Diese Liste anzeigen
+Keyboard shortcuts ⇒ Tastenkürzel
+Keyboard shortcuts (?) ⇒ Tastenkürzel (?)
+# --- Language and look ---
+Language ⇒ Sprache
+The language of this admin interface: dates, numbers and labels. Each book carries its own language separately — set it where the book is created or in its Look card — so the printed book can be German while the UI stays English, and the other way round. ⇒ Die Sprache dieser Oberfläche. Jedes Buch hat eine eigene Sprache, die du beim Anlegen oder auf der Buchseite unter „Aussehen“ einstellst. So kann das gedruckte Buch deutsch sein und die Oberfläche englisch, oder umgekehrt.
+Interface language ⇒ Sprache der Oberfläche
+Look ⇒ Aussehen
+Book language ⇒ Sprache des Buchs
+Chapter titles, dates and captions printed in the book. The interface language lives in Settings. ⇒ Für Kapiteltitel, Daten und Bildtexte im Buch. Die Sprache der Oberfläche steht in den Einstellungen.
+Photo labels ⇒ Angaben zum Foto
+Printed small under each photo; on photos that fill the page, on a small label inside the corner. ⇒ Klein unter jedem Foto; bei seitenfüllenden Fotos auf einem kleinen Feld in der Ecke.
+None ⇒ Keine
+Date ⇒ Datum
+Date and place ⇒ Datum und Ort
+Theme ⇒ Stil
+Photo frames ⇒ Fotorahmen
+Theme default ({0}) ⇒ Wie im Stil ({0})
+Theme default ({0} px) ⇒ Wie im Stil ({0} px)
+Paper colour ⇒ Papierfarbe
+Overriding the theme ⇒ Weicht vom Stil ab
+Theme: {0} ⇒ Stil: {0}
+Theme colour ⇒ Farbe des Stils
+Text colour ⇒ Textfarbe
+Ink for titles, captions and text boxes on the pages ⇒ Farbe für Titel und Textfelder auf den Seiten
+Accent colour ⇒ Akzentfarbe
+Rules, map routes and other accents ⇒ Linien, Kartenrouten und andere Akzente
+Caption colour ⇒ Farbe der Bildtexte
+Small text: captions, dates, folios ⇒ Kleine Texte: Bildtexte, Daten, Seitenzahlen
+{0} · theme: {1} ⇒ {0} · Stil: {1}
+Caption size ⇒ Größe der Bildtexte
+Applies to the editor, the viewer and the next PDFs. ⇒ Gilt für Editor, Webansicht und die nächsten PDFs.
+No frame ⇒ Kein Rahmen
+Hairline ⇒ Haarlinie
+Soft shadow ⇒ Weicher Schatten
+Paper mat ⇒ Passepartout
+Warm editorial ⇒ Warm (Magazin)
+Clean gallery ⇒ Klar (Galerie)
+Night gallery ⇒ Dunkel (Galerie)
+# --- Notifications ---
+The topic URL, e.g. https://ntfy.sh/bookbinder or your own server. ⇒ Die Topic-Adresse, z. B. https://ntfy.sh/bookbinder oder dein eigener Server.
+Access token, if the topic is protected. ⇒ Zugriffstoken, falls das Topic geschützt ist.
+Your Gotify server; the app POSTs to /message. ⇒ Dein Gotify-Server; die App sendet per POST an /message.
+Application token from Gotify → Apps. ⇒ Anwendungs-Token aus Gotify → Apps.
+Any URL that accepts a JSON POST (Home Assistant, n8n, Discord via a relay...). ⇒ Jede Adresse, die JSON per POST annimmt (Home Assistant, n8n, Discord über ein Relay …).
+Optional bearer token sent in the Authorization header. ⇒ Optionales Bearer-Token für den Authorization-Header.
+when a render finishes or fails ⇒ wenn ein PDF fertig ist oder fehlschlägt
+every Lulu status change: quoted, unpaid, in production, shipped, rejected ⇒ jede Statusänderung bei Lulu: Angebot, unbezahlt, in Produktion, verschickt, abgelehnt
+when a photo selection run stops with an error ⇒ wenn eine Fotoauswahl mit einem Fehler abbricht
+Renders ⇒ PDFs
+Enter a full URL starting with http:// or https:// ⇒ Gib eine vollständige Adresse mit http:// oder https:// ein
+Stop sending notifications and forget the URL and token? ⇒ Keine Benachrichtigungen mehr senden und Adresse und Token löschen?
+Notifications ⇒ Benachrichtigungen
+A short message when a PDF is ready, an order moves or a selection fails. Sent once with one retry; nothing is queued. Links in the message use the public URL above when it is set. ⇒ Eine kurze Nachricht, wenn ein PDF fertig ist, sich eine Bestellung ändert oder eine Auswahl fehlschlägt. Es gibt einen zweiten Versuch, aber keine Warteschlange. Links verwenden die öffentliche Adresse oben, falls gesetzt.
+Service ⇒ Dienst
+Token ⇒ Token
+A token is saved. {0} Type a new one to replace it. ⇒ Ein Token ist gespeichert. {0} Zum Ersetzen einen neuen eingeben.
+Send a message for ⇒ Nachricht senden bei
+Send a test ⇒ Test senden
+Send a test message now ⇒ Jetzt eine Testnachricht senden
+Turn off ⇒ Ausschalten
+Delivered: check your device ⇒ Zugestellt: Sieh auf deinem Gerät nach
+Not delivered ⇒ Nicht zugestellt
+# --- Pets, people ---
+Give the pet a name. ⇒ Gib dem Tier einen Namen.
+Describe the pet the way you would search for it. ⇒ Beschreibe das Tier so, wie du danach suchen würdest.
+Biscuit ⇒ Bello
+What Immich's smart search should look for: breed, colour, where it usually is. ⇒ Wonach die intelligente Suche von Immich suchen soll: Rasse, Farbe, üblicher Ort.
+Example photos ⇒ Beispielfotos
+{0#} of {1#} · click a match to use it as an example; each one adds its look-alikes to a book ⇒ {0} von {1} · Treffer anklicken, um ihn als Beispiel zu nutzen; jedes Beispiel bringt ähnliche Bilder ins Buch
+Smart search failed: {0} ⇒ Intelligente Suche fehlgeschlagen: {0}
+Nothing matched yet. Try a broader description. ⇒ Noch keine Treffer. Versuche eine allgemeinere Beschreibung.
+Nothing matched. Try a broader description. ⇒ Keine Treffer. Versuche eine allgemeinere Beschreibung.
+Matches ⇒ Treffer
+Remove example ⇒ Beispiel entfernen
+Use as an example ⇒ Als Beispiel verwenden
+Type a search to see matches. ⇒ Gib eine Suche ein, um Treffer zu sehen.
+Save pet ⇒ Tier speichern
+Remove {0}? Books already made from it keep their photos. ⇒ {0} entfernen? Bereits erstellte Bücher behalten ihre Fotos.
+Pets ⇒ Tiere
+{0#} saved ⇒ {0} gespeichert
+Immich recognises people, not pets. A pet here is a saved smart search plus a few example photos; the wizard offers it as a book source and combines the search with look-alikes of each example. ⇒ Immich erkennt Personen, aber keine Tiere. Ein Tier ist hier eine gespeicherte Suche mit einigen Beispielfotos; beim Anlegen eines Buchs kannst du es als Quelle wählen.
+Add pet ⇒ Tier hinzufügen
+Connect Immich first ⇒ Erst Immich verbinden
+Connect Immich above to search for photos of your pets. ⇒ Verbinde oben Immich, um nach Fotos deiner Tiere zu suchen.
+· {0#} example{1} ⇒ · {0} {0|Beispiel|Beispiele}
+Remove {0} ⇒ {0} entfernen
+No pets yet. ⇒ Noch keine Tiere.
+People ⇒ Personen
+Faces Immich has named. Start a book from any of them with {0}, or star them as featured people on any book so they are never left out. Name more faces in Immich itself. ⇒ Gesichter, die in Immich einen Namen haben. Starte mit {0} ein Buch daraus oder markiere sie in einem Buch als wichtige Personen, damit sie nie fehlen. Weitere Gesichter benennst du in Immich.
+New book → People ⇒ Neues Buch → Personen
+Connect Immich in Settings to see people. ⇒ Verbinde Immich in den Einstellungen, um Personen zu sehen.
+Could not load people: {0} ⇒ Personen konnten nicht geladen werden: {0}
+Immich has no named people yet. ⇒ In Immich hat noch keine Person einen Namen.
+# --- Print readiness, renders ---
+Print readiness ⇒ Druckprüfung
+Lay out the book to check page count, resolution, captions and the cover. ⇒ Ordne das Buch an, um Seitenzahl, Auflösung, Bildtexte und Umschlag zu prüfen.
+{0#} to fix ⇒ {0} zu beheben
+{0#} to check ⇒ {0} zu prüfen
+Ready to print ⇒ Druckfertig
+Could not run the checks: {0} ⇒ Prüfung fehlgeschlagen: {0}
+Page count, resolution, captions, cover and print PDF all check out. ⇒ Seitenzahl, Auflösung, Bildtexte, Umschlag und Druck-PDF sind in Ordnung.
+Open page {0} ⇒ Seite {0} öffnen
+Proof PDF ⇒ Vorschau-PDF
+Print PDF ⇒ Druck-PDF
+Cover PDF ⇒ Umschlag-PDF
+Web preview ⇒ Webansicht
+Queued ⇒ In der Warteschlange
+Rendering {0}/{1} ⇒ Wird erstellt {0}/{1}
+Done, {0#} warning{1} ⇒ Fertig, {0} {0|Warnung|Warnungen}
+Render progress ⇒ Fortschritt
+Screen-resolution PDF for checking the layout ⇒ PDF in Bildschirmauflösung zum Prüfen der Anordnung
+300 ppi from the originals, ready for the printer ⇒ 300 ppi aus den Originalen, bereit für den Druck
+One-page cover PDF: back, spine and front at 300 ppi ⇒ Umschlag auf einer Seite: Rückseite, Rücken und Vorderseite mit 300 ppi
+Page images for the shareable web viewer ⇒ Seitenbilder für die teilbare Webansicht
+A render is already running ⇒ Es wird bereits etwas erstellt
+Preview pages ⇒ Seiten der Vorschau
+Page {0#} ⇒ Seite {0}
+Could not load PDFs: {0} ⇒ PDFs konnten nicht geladen werden: {0}
+Could not start the render: {0} ⇒ Erstellen konnte nicht gestartet werden: {0}
+Nothing rendered yet. A proof is quick and uses Immich previews; the print and cover PDFs pull originals at 300 ppi; the web preview feeds share links. ⇒ Noch nichts erstellt. Das Vorschau-PDF geht schnell und nutzt Immich-Vorschaubilder; Druck- und Umschlag-PDF holen die Originale mit 300 ppi; die Webansicht wird für geteilte Links gebraucht.
+· {0#} page{1} · {2} ⇒ · {0} {0|Seite|Seiten} · {2}
+…and {0} more ⇒ … und {0} weitere
+Delete PDF ⇒ PDF löschen
+# --- Share ---
+Never expires ⇒ Läuft nie ab
+{0#} days ⇒ {0} Tage
+1 year ⇒ 1 Jahr
+Share link ⇒ Link zum Teilen
+Copy link ⇒ Link kopieren
+Open the viewer ⇒ Webansicht öffnen
+Active ⇒ Aktiv
+Expired ⇒ Abgelaufen
+Revoked ⇒ Widerrufen
+Password ⇒ Passwort
+PDF download on ⇒ PDF-Download an
+View only ⇒ Nur ansehen
+Turn PDF download off ⇒ PDF-Download ausschalten
+Let viewers download the PDF ⇒ PDF-Download erlauben
+Disable download ⇒ Download sperren
+Allow download ⇒ Download erlauben
+Revoke ⇒ Widerrufen
+Revoke this link? Anyone who has it will see "link revoked". ⇒ Diesen Link widerrufen? Wer ihn hat, sieht dann „Link widerrufen“.
+Could not revoke: {0} ⇒ Widerrufen fehlgeschlagen: {0}
+Share ⇒ Teilen
+Create a viewer link ⇒ Link zur Webansicht anlegen
+New link ⇒ Neuer Link
+Lay out the book to share it. A link shows the pages as spreads in a web viewer; Immich is never exposed. ⇒ Ordne das Buch an, um es zu teilen. Ein Link zeigt die Seiten im Browser; Immich bleibt verborgen.
+Rendering the web preview; links show the new pages when it finishes. ⇒ Die Webansicht wird erstellt; danach zeigen die Links die neuen Seiten.
+The web preview is older than the book. Viewers see the old pages until you re-render it. ⇒ Die Webansicht ist älter als das Buch. Besucher sehen die alten Seiten, bis du sie neu erstellst.
+No web preview yet: links open on an empty book until it is rendered. ⇒ Noch keine Webansicht: Links zeigen ein leeres Buch, bis sie erstellt ist.
+Re-render ⇒ Neu erstellen
+Render preview ⇒ Webansicht erstellen
+Expires ⇒ Läuft ab
+After this the link answers “expired”. You can revoke it any time. ⇒ Danach meldet der Link „abgelaufen“. Du kannst ihn jederzeit widerrufen.
+Password (optional) ⇒ Passwort (optional)
+Viewers type it once; it is stored hashed and unlocks the link for a day. ⇒ Besucher geben es einmal ein; es wird nur verschlüsselt gespeichert und gilt einen Tag.
+At least 4 characters ⇒ Mindestens 4 Zeichen
+Let viewers download the PDF (the print PDF when it exists, else the proof) ⇒ PDF-Download erlauben (das Druck-PDF, falls vorhanden, sonst die Vorschau)
+Could not create the link: {0} ⇒ Link konnte nicht angelegt werden: {0}
+Create link ⇒ Link anlegen
+Could not load links: {0} ⇒ Links konnten nicht geladen werden: {0}
+Could not queue the preview: {0} ⇒ Webansicht konnte nicht gestartet werden: {0}
+No public URL is configured, so this link uses the address you are browsing from. Set PUBLIC_URL (or the public URL in Settings) for links that work from outside. ⇒ Es ist keine öffentliche Adresse eingerichtet, daher nutzt dieser Link deine aktuelle Adresse. Für Links von außen PUBLIC_URL oder die öffentliche Adresse in den Einstellungen setzen.
+# --- Formats and status words ---
+Hardcover ⇒ Hardcover
+Softcover ⇒ Softcover
+Linen wrap ⇒ Leineneinband
+Coil bound ⇒ Spiralbindung
+Saddle stitch ⇒ Rückstichheftung
+Home print ⇒ Heimdruck
+{0#} pages ⇒ {0} Seiten
+{0#} page ⇒ {0} Seite
+Draft ⇒ Entwurf
+Selecting ⇒ Auswahl läuft
+Editing ⇒ In Bearbeitung
+Rendering ⇒ Wird erstellt
+Ready ⇒ Fertig
+Ordered ⇒ Bestellt
+Validating files ⇒ Dateien werden geprüft
+Quoted ⇒ Angebot liegt vor
+Submitted ⇒ Übermittelt
+Awaiting payment ⇒ Wartet auf Zahlung
+In production ⇒ In Produktion
+Shipped ⇒ Verschickt
+Rejected ⇒ Abgelehnt
+Canceled ⇒ Storniert
+No sources yet ⇒ Noch keine Quellen
+{0#} album{1} ⇒ {0} {0|Album|Alben}
+Trip {0} ({1}) ⇒ Reise {0} ({1})
+Smart search "{0}" (top {1#}) ⇒ Suche „{0}“ (beste {1})
+Favorites ⇒ Favoriten
+Pet {0} ("{1}"{2}) ⇒ Tier {0} („{1}“{2})
+, {0#} example{1} ⇒ , {0} {0|Beispiel|Beispiele}
+# --- Book page ---
+First spreads ⇒ Erste Doppelseiten
+Open spread {0#} in the editor ⇒ Doppelseite {0} im Editor öffnen
+Book not found ⇒ Buch nicht gefunden
+Book ⇒ Buch
+Back to books ⇒ Zurück zu den Büchern
+This book does not exist or was deleted. ⇒ Dieses Buch gibt es nicht, oder es wurde gelöscht.
+Could not load this book: {0} ⇒ Buch konnte nicht geladen werden: {0}
+Delete "{0}"? This cannot be undone. ⇒ „{0}“ löschen? Das lässt sich nicht rückgängig machen.
+Lay the book out again? Your page edits will be replaced by a fresh automatic layout. ⇒ Buch neu anordnen? Deine Änderungen an den Seiten werden durch eine neue automatische Anordnung ersetzt.
+Review picks ⇒ Auswahl prüfen
+Re-lay out ⇒ Neu anordnen
+Automatic layout again from the current picks ⇒ Automatisch neu anordnen, mit der aktuellen Auswahl
+Open editor ⇒ Editor öffnen
+Lay out pages ⇒ Seiten anordnen
+Connect Immich in Settings first ⇒ Erst Immich in den Einstellungen verbinden
+Select photos ⇒ Fotos auswählen
+Layout failed: {0} ⇒ Anordnung fehlgeschlagen: {0}
+Layout failed ⇒ Anordnung fehlgeschlagen
+{0} before selecting photos for this book. ⇒ {0}, bevor du Fotos für dieses Buch auswählst.
+{0} before selecting photos. ⇒ {0}, bevor du Fotos auswählst.
+Connect Immich in Settings ⇒ Verbinde Immich in den Einstellungen
+Photos are being scored right now. {0}. ⇒ Die Fotos werden gerade bewertet. {0}.
+Watch the progress on the review page ⇒ Fortschritt auf der Prüfseite ansehen
+{0#} of {1#} photos are picked. {2}, then {3} places them in date order on the template library. ⇒ {0} von {1} Fotos sind ausgewählt. {2}, dann ordnet {3} sie nach Datum auf den Vorlagen an.
+Review the picks ⇒ Prüfe die Auswahl
+Nothing is selected yet. {0} pulls the photos from Immich, scores every one for sharpness, exposure, people and composition, collapses bursts and picks about {1} for a {2}-page book (fewer when it gets chapters). Every pick is explained and reversible. ⇒ Noch nichts ausgewählt. {0} holt die Fotos aus Immich, bewertet Schärfe, Belichtung, Personen und Bildaufbau, fasst Serien zusammen und wählt etwa {1} Fotos für ein Buch mit {2} Seiten (weniger mit Kapiteln). Jede Entscheidung wird erklärt und lässt sich ändern.
+Fetching photos from Immich and laying out pages… ⇒ Fotos werden aus Immich geholt und angeordnet …
+Spreads ⇒ Doppelseiten
+Open all {0#} pages in the editor ⇒ Alle {0} Seiten im Editor öffnen
+PDFs and previews ⇒ PDFs und Vorschauen
+Overview ⇒ Übersicht
+Format ⇒ Format
+Binding ⇒ Bindung
+(target; nothing laid out yet) ⇒ (Ziel; noch nichts angeordnet)
+{0#} pages (target; nothing laid out yet) ⇒ {0} Seiten (Ziel; noch nichts angeordnet)
+Photos ⇒ Fotos
+{0#} placed of {1#}{2} ⇒ {0} von {1} platziert{2}
+not fetched yet ⇒ noch nicht geladen
+Sources ⇒ Quellen
+Chapters ⇒ Kapitel
+none (one place, or chapters turned off) ⇒ keine (nur ein Ort, oder Kapitel sind ausgeschaltet)
+decided at layout from the photos' places ⇒ entstehen beim Anordnen aus den Orten der Fotos
+Selection ⇒ Auswahl
+{0#} picked · {1#} alternates · {2#} rejected {3} ⇒ {0} ausgewählt · {1} Alternativen · {2} aussortiert {3}
+{0#} picked · {1#} alternates · {2#} rejected ⇒ {0} ausgewählt · {1} Alternativen · {2} aussortiert
+running… ⇒ läuft …
+not run yet ⇒ noch nicht gestartet
+Created ⇒ Angelegt
+Updated ⇒ Geändert
+Stored JSON ⇒ Gespeichertes JSON
+# --- Dashboard ---
+Pick one or more Immich albums. The app scores the photos and lays out a first draft. ⇒ Wähle ein oder mehrere Immich-Alben. Die App bewertet die Fotos und ordnet einen ersten Entwurf an.
+A date range and the places you were. Finds photos that never made it into an album. ⇒ Ein Zeitraum und die Orte, an denen du warst. Findet auch Fotos, die in keinem Album sind.
+Everything with chosen people, or a pet you have taught the app to find. ⇒ Alles mit bestimmten Personen oder einem Tier, das die App finden kann.
+Make your first book ⇒ Dein erstes Buch
+Bookbinder pulls photos from your Immich library, picks the keepers, and lays them out as a print-ready book. Start from one of three sources: ⇒ Bookbinder holt Fotos aus deiner Immich-Bibliothek, wählt die besten aus und ordnet sie zu einem druckfertigen Buch an. Starte mit einer dieser drei Quellen:
+Your books ⇒ Deine Bücher
+Could not load your books: {0} ⇒ Deine Bücher konnten nicht geladen werden: {0}
+Album ⇒ Album
+Albums ⇒ Alben
+Trip ⇒ Reise
+Smart search ⇒ Intelligente Suche
+From an album ⇒ Aus einem Album
+From a trip ⇒ Aus einer Reise
+From people or pets ⇒ Mit Personen oder Tieren
+# --- Editor ---
+Editor ⇒ Editor
+Move here ⇒ Hierher verschieben
+Empty ⇒ Leer
+{0#} pixels per printed inch; below 200 looks soft in print ⇒ {0} Pixel pro gedrucktem Zoll; unter 200 wirkt das Bild im Druck unscharf
+Move this page: drag it onto another page ⇒ Seite verschieben: auf eine andere Seite ziehen
+Move page {0#} ⇒ Seite {0} verschieben
+Custom ⇒ Eigene
+Custom layout ⇒ Eigene Anordnung
+Laid out by hand: re-layout leaves this page alone ⇒ Von Hand gestaltet: Neu anordnen lässt diese Seite unverändert
+Lay the book out again? Every page edit is replaced by a fresh automatic layout of the same photos.{0} ⇒ Buch neu anordnen? Alle Änderungen an den Seiten werden durch eine neue automatische Anordnung derselben Fotos ersetzt.{0}
+{0#} hand-designed page{1} kept as {2}. ⇒ {0} von Hand gestaltete {0|Seite bleibt|Seiten bleiben} unverändert.
+Remove box ⇒ Rahmen entfernen
+Delete box ⇒ Feld löschen
+Automatic text ⇒ Automatischer Text
+Cover · {0} ⇒ Umschlag · {0}
+Spread {0#} of {1#}{2} ⇒ Doppelseite {0} von {1}{2}
+Unsaved changes ⇒ Nicht gespeicherte Änderungen
+Not saved: changed elsewhere ⇒ Nicht gespeichert: anderswo geändert
+Undo ⇒ Rückgängig
+Undo (Ctrl+Z) ⇒ Rückgängig (Strg+Z)
+Redo ⇒ Wiederholen
+Redo (Ctrl+Y) ⇒ Wiederholen (Strg+Y)
+Automatic layout again (replaces your edits; hand-designed pages are kept) ⇒ Automatisch neu anordnen (ersetzt deine Änderungen; von Hand gestaltete Seiten bleiben)
+Open the latest {0} PDF ⇒ Neuestes PDF öffnen ({0})
+PDF failed ⇒ PDF fehlgeschlagen
+Wait for the save to finish ⇒ Warte, bis gespeichert ist
+This book was changed elsewhere while you were editing (another tab, the book page, or a Claude job). Your edits here are not saved. ⇒ Dieses Buch wurde während der Bearbeitung anderswo geändert (anderer Tab, Buchseite oder Claude-Auftrag). Deine Änderungen hier sind nicht gespeichert.
+Load the newer version ⇒ Neuere Version laden
+Discard the edits made here and show the version on the server ⇒ Änderungen hier verwerfen und die Version vom Server anzeigen
+Keep mine and overwrite ⇒ Meine behalten und überschreiben
+Save this version over the one on the server ⇒ Diese Version über die auf dem Server speichern
+Claude is {0} for this book; the pages refresh when it finishes. Edits made now will ask you to reload or overwrite. ⇒ Claude arbeitet gerade an diesem Buch ({0}); danach werden die Seiten aktualisiert. Bei Änderungen jetzt musst du später neu laden oder überschreiben.
+writing captions and chapter titles ⇒ Bildtexte und Kapiteltitel
+writing the foreword ⇒ Vorwort
+judging bursts ⇒ Serienbilder
+, custom layout ⇒ , eigene Anordnung
+Previous spread ⇒ Vorige Doppelseite
+Next spread ⇒ Nächste Doppelseite
+Click another photo to swap with it, or press Esc. ⇒ Klicke ein anderes Foto an, um zu tauschen, oder drücke Esc.
+back ⇒ hinten
+front ⇒ vorn
+Page tools ⇒ Seitenwerkzeuge
+Re-layout ⇒ Neu anordnen
+Re-layout failed: {0} ⇒ Neu anordnen fehlgeschlagen: {0}
+Lulu sheet size ⇒ Bogengröße von Lulu
+estimated spine ⇒ Rücken geschätzt
+Back cover on the left, spine in the middle, front on the right. Drag the photo and the texts anywhere; the spine text stays on the spine. Title, subtitle, spine and back-cover texts are also on the book page. ⇒ Links die Rückseite, in der Mitte der Rücken, rechts die Vorderseite. Foto und Texte lassen sich frei ziehen; der Rückentext bleibt auf dem Rücken. Alle Texte findest du auch auf der Buchseite.
+Text box ⇒ Textfeld
+Add a text box to the cover (T) ⇒ Textfeld auf dem Umschlag hinzufügen (T)
+Add a text box to this page (T) ⇒ Textfeld auf dieser Seite hinzufügen (T)
+{0#} photo{1} · {2} ⇒ {0} {0|Foto|Fotos} · {2}
+Colophon ⇒ Schlussseite
+Title page ⇒ Titelseite
+Chapter title ⇒ Kapiteltitel
+Dates or a line about this chapter ⇒ Zeitraum oder ein Satz zu diesem Kapitel
+The place and dates come from the photos; type over them to change this opener only. ⇒ Ort und Zeitraum stammen aus den Fotos; überschreibe sie, um nur diesen Kapitelanfang zu ändern.
+on every chapter opener (drawn offline from GPS data) ⇒ auf jedem Kapitelanfang (offline aus GPS-Daten gezeichnet)
+Map of the photos {0} ⇒ Karte der Fotos {0}
+Laid out by hand: drag any photo or text to move it, use the handles to resize or rotate, and add boxes below. Re-layout keeps this page. ⇒ Von Hand gestaltet: Ziehe Fotos oder Texte, ändere mit den Griffen Größe und Drehung und füge unten Felder hinzu. Neu anordnen lässt diese Seite unverändert.
+Only one template holds {0#} photos. Add or remove a photo for more choices, or drag a photo to design the page by hand. ⇒ Nur eine Vorlage passt für {0} Fotos. Füge ein Foto hinzu oder entferne eines, oder ziehe ein Foto, um die Seite von Hand zu gestalten.
+The opener photo fills the page and faces the chapter title. Swap it with any photo, or remove it to leave the page empty. ⇒ Das Kapitelfoto füllt die Seite gegenüber dem Kapiteltitel. Tausche es gegen ein anderes oder entferne es für eine leere Seite.
+The QR code opens the share link; the texts come from the book and can be typed over. ⇒ Der QR-Code öffnet den geteilten Link; die Texte stammen aus dem Buch und lassen sich überschreiben.
+Create a share link on the book page and its QR code is printed here. ⇒ Lege auf der Buchseite einen Link zum Teilen an, dann wird hier sein QR-Code gedruckt.
+Reset to template ⇒ Auf Vorlage zurücksetzen
+Drop every hand placement and draw the template again; photos in added boxes go back to the tray ⇒ Alle eigenen Platzierungen verwerfen und die Vorlage neu zeichnen; Fotos aus zusätzlichen Rahmen kommen in die Ablage
+Earlier ⇒ Früher
+Later ⇒ Später
+Opener pages stay with their chapter ⇒ Kapitelanfänge bleiben bei ihrem Kapitel
+Move this page one position earlier ⇒ Seite eine Position nach vorn
+Move this page one position later ⇒ Seite eine Position nach hinten
+Blank after ⇒ Leerseite danach
+Insert a blank page after this one ⇒ Leere Seite nach dieser einfügen
+Remove page ⇒ Seite entfernen
+Remove this page; its photos go to the unplaced tray ⇒ Seite entfernen; ihre Fotos kommen in die Ablage
+Remove the colophon; re-layout brings it back ⇒ Schlussseite entfernen; Neu anordnen bringt sie zurück
+{0#} selected ⇒ {0} ausgewählt
+Selected text ⇒ Ausgewählter Text
+Selected rule ⇒ Ausgewählte Linie
+Selected photo ⇒ Ausgewähltes Foto
+Arrows nudge, [ and ] restack and Delete removes all of them; the handles and the fields below act on the first one. Shift+click a box to drop it from the selection. ⇒ Pfeiltasten verschieben, [ und ] stapeln um und Entf löscht alle; Griffe und Felder unten gelten für das erste. Umschalt+Klick nimmt einen Rahmen aus der Auswahl.
+No date or place ⇒ Kein Datum oder Ort
+Size unknown ⇒ Größe unbekannt
+{0#} ppi in print ⇒ {0} ppi im Druck
+This photo has {0#} pixels per printed inch here; it will look soft. Make the box smaller, zoom out or pick another shot. ⇒ Dieses Foto hat hier {0} Pixel pro gedrucktem Zoll und wird unscharf wirken. Verkleinere den Rahmen, zoome heraus oder nimm ein anderes Bild.
+Swap ⇒ Tauschen
+Then click another photo to exchange places ⇒ Danach ein anderes Foto anklicken, um die Plätze zu tauschen
+An empty photo box. Click a photo in the tray to put it here, or drag the box where you want it. ⇒ Ein leerer Fotorahmen. Klicke ein Foto in der Ablage an, um es einzusetzen, oder ziehe den Rahmen an die gewünschte Stelle.
+Click a photo or text on the page to move, resize or rotate it, swap it, or check its print resolution. Click an empty slot to move a selected photo there. Press ? for the shortcuts. ⇒ Klicke ein Foto oder einen Text an, um es zu verschieben, zu skalieren, zu drehen, zu tauschen oder die Druckauflösung zu prüfen. Klicke ein leeres Feld an, um ein gewähltes Foto dorthin zu setzen. ? zeigt die Tastenkürzel.
+Caption ⇒ Bildtext
+Place · date (automatic) ⇒ Ort · Datum (automatisch)
+Leave empty for the automatic place and date, or the Immich description when there is one. ⇒ Leer lassen für den automatischen Text oder die Beschreibung aus Immich, falls vorhanden.
+Unplaced photos ⇒ Nicht platzierte Fotos
+Every gathered photo is on a page. Removed photos land here so you can put them back, by click or by dragging onto a page. ⇒ Alle Fotos sind auf einer Seite. Entfernte Fotos landen hier; per Klick oder Ziehen kommen sie zurück auf eine Seite.
+{0}: click to add to page {1#}, or drag onto a page or slot ⇒ {0}: anklicken, um es auf Seite {1} einzufügen, oder auf eine Seite oder ein Feld ziehen
+Drag to move, handles to resize, arrows to nudge. Delete removes the selection. Ctrl+Z undoes. Press ? for every shortcut. Changes save automatically. ⇒ Ziehen verschiebt, Griffe ändern die Größe, Pfeiltasten rücken. Entf löscht die Auswahl, Strg+Z macht rückgängig, ? zeigt alle Tastenkürzel. Änderungen werden automatisch gespeichert.
+Could not open the editor ⇒ Editor konnte nicht geöffnet werden
+Unknown format "{0}". ⇒ Unbekanntes Format „{0}“.
+Unknown format "{0}" ⇒ Unbekanntes Format „{0}“
+Nothing to edit yet ⇒ Noch nichts zu bearbeiten
+Lay the book out first; the editor works on the generated pages. ⇒ Ordne das Buch zuerst an; der Editor arbeitet mit den erzeugten Seiten.
+Go to the book ⇒ Zum Buch
+Full bleed ⇒ Seitenfüllend
+Matted ⇒ Mit Rand
+Blank ⇒ Leer
+Text and photo ⇒ Text und Foto
+Contact sheet ⇒ Bildübersicht
+# --- Login ---
+That password is not right. ⇒ Das Passwort ist falsch.
+Wrong password ⇒ Falsches Passwort
+Enter your password. ⇒ Gib dein Passwort ein.
+Sign in ⇒ Anmelden
+Enter the admin password set in {0}. ⇒ Gib das Admin-Passwort aus {0} ein.
+# --- New book ---
+Pick one or more Immich albums. ⇒ Wähle ein oder mehrere Immich-Alben.
+Everything with the people you choose. ⇒ Alles mit den Personen, die du auswählst.
+A pet saved in Settings: its search plus look-alikes of its example photos. ⇒ Ein Tier aus den Einstellungen: seine Suche und ähnliche Bilder zu den Beispielfotos.
+Describe it: "sunsets over water", "kids at the beach". ⇒ Beschreibe es: „Sonnenuntergang am Wasser“, „Kinder am Strand“.
+Untitled album ⇒ Album ohne Titel
+Immich is not connected yet. {0} first. ⇒ Immich ist noch nicht verbunden. {0}.
+Add your server URL and API key in Settings ⇒ Trage zuerst Server-Adresse und API-Key in den Einstellungen ein
+Could not load albums from Immich: {0}. {1}. ⇒ Alben konnten nicht aus Immich geladen werden: {0}. {1}.
+Check the connection ⇒ Verbindung prüfen
+Filter albums ⇒ Alben filtern
+No albums match that filter. ⇒ Kein Album passt zu diesem Filter.
+No albums found in Immich. ⇒ Keine Alben in Immich gefunden.
+Trips found in ⇒ Gefundene Reisen in
+Search range ⇒ Suchzeitraum
+Last 24 months ⇒ Letzte 24 Monate
+Could not scan the timeline: {0} ⇒ Zeitachse konnte nicht durchsucht werden: {0}
+No trips away from home in this range ({0#} geotagged photos scanned). Set the dates below instead. ⇒ Keine Reisen in diesem Zeitraum ({0} Fotos mit Ortsangabe durchsucht). Gib die Daten unten selbst ein.
+Suggested trips ⇒ Vorgeschlagene Reisen
+geotagged ⇒ mit Ortsangabe
+Dates and places ⇒ Zeitraum und Orte
+From ⇒ Von
+To ⇒ Bis
+Places ⇒ Orte
+Anywhere in the date range. ⇒ Überall im Zeitraum.
+Add a place: type a town or region ⇒ Ort hinzufügen: Stadt oder Region eingeben
+Add a place ⇒ Ort hinzufügen
+No place called “{0}” in Immich's gazetteer. ⇒ Immich kennt keinen Ort namens „{0}“.
+Matching places ⇒ Passende Orte
+Include photos without GPS data taken in these dates (cameras without GPS) ⇒ Fotos ohne GPS-Daten aus diesem Zeitraum einbeziehen (Kameras ohne GPS)
+Unnamed ⇒ Ohne Namen
+Could not load people from Immich: {0} ⇒ Personen konnten nicht aus Immich geladen werden: {0}
+Filter people ⇒ Personen filtern
+{0#} named ⇒ {0} mit Namen
+No named people match. ⇒ Keine passende Person mit Namen.
+Immich has no named people yet. Name faces in Immich first. ⇒ In Immich hat noch keine Person einen Namen. Benenne zuerst Gesichter in Immich.
+No pets saved yet. A pet is a smart search plus a few example photos. ⇒ Noch keine Tiere gespeichert. Ein Tier ist eine Suche mit einigen Beispielfotos.
+Add a pet in Settings ⇒ Tier in den Einstellungen hinzufügen
+Featured people (optional) ⇒ Wichtige Personen (optional)
+Always appear at least once and score higher ⇒ Kommen mindestens einmal vor und werden höher bewertet
+Describe the photos ⇒ Beschreibe die Fotos
+Immich's CLIP search understands scenes, objects and moods, not names. Pets work well: “golden retriever”, “black cat on a sofa”. ⇒ Die Suche von Immich versteht Szenen, Dinge und Stimmungen, aber keine Namen. Tiere klappen gut: „Golden Retriever“, „schwarze Katze auf dem Sofa“.
+sunsets over water ⇒ Sonnenuntergang am Wasser
+Photos to consider ⇒ Zu berücksichtigende Fotos
+The best matches by similarity; the selection engine then picks from these. ⇒ Die ähnlichsten Treffer; daraus wählt die App dann aus.
+Top {0#} ⇒ Beste {0}
+Best matches right now: ⇒ Aktuell beste Treffer:
+Pick at least one album. ⇒ Wähle mindestens ein Album.
+Pick a trip or enter a valid date range. ⇒ Wähle eine Reise oder gib einen gültigen Zeitraum ein.
+Pick at least one person. ⇒ Wähle mindestens eine Person.
+Pick at least one pet. ⇒ Wähle mindestens ein Tier.
+Describe what to search for. ⇒ Beschreibe, wonach gesucht werden soll.
+Give the book a title. ⇒ Gib dem Buch einen Titel.
+{0#} photos in {1#} albums ⇒ {0} Fotos in {1} Alben
+{0#} photos in {1#} album ⇒ {0} Fotos in {1} Album
+geotagged photos, plus any without GPS ⇒ Fotos mit Ortsangabe, dazu alle ohne GPS
+geotagged photos ⇒ Fotos mit Ortsangabe
+photos are counted when the book is created ⇒ Fotos werden beim Anlegen des Buchs gezählt
+pick a trip or dates ⇒ Reise oder Zeitraum wählen
+photos with {0}, counted when created ⇒ Fotos mit {0}, gezählt beim Anlegen
+pick people ⇒ Personen wählen
+pick albums ⇒ Alben wählen
+best matches for {0}, counted when created ⇒ beste Treffer für {0}, gezählt beim Anlegen
+pick pets ⇒ Tiere wählen
+best matches considered ⇒ beste Treffer berücksichtigt
+describe the photos ⇒ Fotos beschreiben
+Where do the photos come from? ⇒ Woher kommen die Fotos?
+Could not load settings: {0} ⇒ Einstellungen konnten nicht geladen werden: {0}
+Clear selection ⇒ Auswahl aufheben
+Your selection ⇒ Deine Auswahl
+Person ⇒ Person
+featured person ⇒ wichtige Person
+featured people ⇒ wichtige Personen
+{0} · {1#}–{2#} pages ⇒ {0} · {1}–{2} Seiten
+Target page count, {0#}–{1#} for this size (multiples of {2#} when printed) ⇒ Gewünschte Seitenzahl, {0}–{1} bei diesem Format (im Druck Vielfache von {2})
+Chapter titles, dates and captions inside the printed book. The app interface keeps its own language (Settings). ⇒ Für Kapiteltitel, Daten und Bildtexte im gedruckten Buch. Die Oberfläche hat eine eigene Sprache (Einstellungen).
+Style ⇒ Stil
+more soon ⇒ bald mehr
+Creating the book fetches the photos and scores every one; the review page then shows what is in, what is out and why, with chapters by place. You can change every pick. ⇒ Beim Anlegen holt die App die Fotos und bewertet jedes; danach siehst du, was drin ist, was nicht und warum, mit Kapiteln nach Ort. Du kannst jede Entscheidung ändern.
+Could not create the book: {0} ⇒ Buch konnte nicht angelegt werden: {0}
+Create book ⇒ Buch anlegen
+Page not found ⇒ Seite nicht gefunden
+There is nothing at this address. ⇒ Unter dieser Adresse gibt es nichts.
+# --- Review ---
+Crisp focus and good exposure ⇒ Schärfe und gute Belichtung
+Faces, named and featured people ⇒ Gesichter, benannte und wichtige Personen
+Colour, tonal range, composition ⇒ Farbe, Tonumfang, Bildaufbau
+Spread across days, hours and places ⇒ Verteilung auf Tage, Uhrzeiten und Orte
+Quality ⇒ Qualität
+Aesthetics ⇒ Ästhetik
+Variety ⇒ Abwechslung
+Sharpness ⇒ Schärfe
+Exposure ⇒ Belichtung
+Balanced ⇒ Ausgewogen
+Scenery ⇒ Landschaft
+Best shots ⇒ Beste Bilder
+Waiting to start ⇒ Wartet auf den Start
+Fetching the photo list from Immich ⇒ Fotoliste wird aus Immich geholt
+Scoring previews ⇒ Vorschaubilder werden bewertet
+Fetching face boxes ⇒ Gesichter werden abgerufen
+Picking ⇒ Fotos werden ausgewählt
+Automatic ⇒ Automatisch
+By place ⇒ Nach Ort
+By day ⇒ Nach Tag
+No chapters ⇒ Keine Kapitel
+One chapter per run of a city or region; none when the whole book is one place. ⇒ Ein Kapitel je Stadt oder Region; keine, wenn das ganze Buch an einem Ort spielt.
+Same as automatic. ⇒ Wie automatisch.
+One chapter per day or run of days. ⇒ Ein Kapitel je Tag oder Folge von Tagen.
+A continuous book after the title page. ⇒ Ein durchgehendes Buch nach der Titelseite.
+Undated ⇒ Ohne Datum
+Unknown date ⇒ Unbekanntes Datum
+{0}, score {1}, {2} ⇒ {0}, Wertung {1}, {2}
+Best of {0#} near-duplicates ⇒ Bestes von {0} fast gleichen Bildern
+Near-duplicate of a better shot ⇒ Fast gleich wie ein besseres Bild
+Favourite in Immich ⇒ Favorit in Immich
+You kept this ⇒ Von dir behalten
+You removed this ⇒ Von dir entfernt
+Blurry ⇒ Unscharf
+{0} weight ⇒ Gewichtung {0}
+Enlarge ⇒ Vergrößern
+Chapter: {0} ⇒ Kapitel: {0}
+Kept by you ⇒ Von dir behalten
+Removed by you ⇒ Von dir entfernt
+Picked ⇒ Ausgewählt
+Alternate ⇒ Alternative
+Alternates ⇒ Alternativen
+All ⇒ Alle
+Favourite ⇒ Favorit
+Why it is in ⇒ Warum es dabei ist
+Why it is out ⇒ Warum es nicht dabei ist
+Show the other frame ⇒ Das andere Bild zeigen
+Show the kept one ⇒ Das behaltene Bild zeigen
+Undo Claude's pick ⇒ Claudes Wahl rückgängig machen
+People: {0}{1} ⇒ Personen: {0}{1}
+· {0#} located ⇒ · {0} erkannt
+Alternates in this burst ({0#}) ⇒ Alternativen in dieser Serie ({0})
+Same burst ({0#}) ⇒ Gleiche Serie ({0})
+Exclude ⇒ Ausschließen
+Include ⇒ Aufnehmen
+Use instead ⇒ Stattdessen nehmen
+Keep this one and drop the burst's current pick ⇒ Dieses behalten und das bisherige der Serie weglassen
+Back to the automatic decision ⇒ Zurück zur automatischen Entscheidung
+Lay the book out again from the current picks? Your page edits will be replaced. ⇒ Buch mit der aktuellen Auswahl neu anordnen? Deine Änderungen an den Seiten werden ersetzt.
+{0#} of {1#} picked ⇒ {0} von {1} ausgewählt
+Refetch ⇒ Neu laden
+Fetch the album again from Immich, then score anything new and pick again ⇒ Album erneut aus Immich laden, Neues bewerten und neu auswählen
+Re-run selection ⇒ Auswahl neu starten
+Score and pick again with the current weights ⇒ Mit der aktuellen Gewichtung neu bewerten und auswählen
+Reset my picks ({0#}) ⇒ Meine Auswahl zurücksetzen ({0})
+Reset all {0#} manual keeps/removals back to the automatic decisions? ⇒ Alle {0} eigenen Entscheidungen auf die automatischen zurücksetzen?
+Reset all {0#} of your manual keeps/removals to the automatic decision ⇒ Alle {0} eigenen Entscheidungen auf die automatischen zurücksetzen
+No manual decisions to reset ⇒ Keine eigenen Entscheidungen zum Zurücksetzen
+Scoring preset ⇒ Bewertungsprofil
+Rules ⇒ Regeln
+Chapter mode ⇒ Kapitelart
+Collapse bursts ⇒ Serien zusammenfassen
+Skip blurry photos ⇒ Unscharfe Fotos weglassen
+Captioned photos only ⇒ Nur Fotos mit Beschreibung
+star = featured ⇒ Stern = wichtig
+Show only photos with {0} ⇒ Nur Fotos mit {0} zeigen
+Stop featuring {0} ⇒ {0} nicht mehr als wichtig markieren
+Feature {0} ⇒ {0} als wichtig markieren
+Featured: always in the book and scored higher ⇒ Wichtig: immer im Buch und höher bewertet
+Feature this person ⇒ Diese Person als wichtig markieren
+Target: about {0} photos for {1#} pages{2}. Changes re-run the picker; your own keeps and removals stay. ⇒ Ziel: etwa {0} Fotos für {1} Seiten{2}. Änderungen starten die Auswahl neu; deine eigenen Entscheidungen bleiben.
+Selection failed: {0} ⇒ Auswahl fehlgeschlagen: {0}
+Could not save that decision: {0} ⇒ Entscheidung konnte nicht gespeichert werden: {0}
+Could not load the selection: {0} ⇒ Auswahl konnte nicht geladen werden: {0}
+Nothing scored yet ⇒ Noch nichts bewertet
+Selection fetches the album from Immich, scores every preview for sharpness, exposure, people and composition, collapses bursts and picks the best spread of days. ⇒ Die Auswahl holt das Album aus Immich, bewertet jedes Vorschaubild nach Schärfe, Belichtung, Personen und Bildaufbau, fasst Serien zusammen und verteilt die besten Fotos über die Tage.
+Group photos by ⇒ Fotos gruppieren nach
+Days ⇒ Tage
+Chapter ⇒ Kapitel
+Clear filters ⇒ Filter löschen
+No photos in this view. ⇒ Keine Fotos in dieser Ansicht.
+Outside the chapters ⇒ Außerhalb der Kapitel
+{0#} picked of {1#} ⇒ {0} von {1} ausgewählt
+Every automatic decision is explained here: scores, bursts and the reason a photo is in or out. Include, exclude or swap with one click; nothing is final until the book is printed. ⇒ Hier wird jede automatische Entscheidung erklärt: Wertung, Serien und warum ein Foto dabei ist oder nicht. Mit einem Klick aufnehmen, ausschließen oder tauschen; endgültig ist es erst mit dem Druck.
+Pick a photo ⇒ Wähle ein Foto
+Analysed ⇒ Analysiert
+Bursts ⇒ Serien
+Days · places ⇒ Tage · Orte
+Photo preview ⇒ Fotovorschau
+Sharp, well-lit photos with people and places evenly represented. ⇒ Scharfe, gut belichtete Fotos, Personen und Orte ausgewogen verteilt.
+Faces win. Every featured person shows up; scenery fills the gaps. ⇒ Gesichter zuerst. Jede wichtige Person kommt vor; Landschaft füllt die Lücken.
+Places over faces: colour, light and composition lead. ⇒ Orte vor Gesichtern: Farbe, Licht und Bildaufbau entscheiden.
+Top scores only, even if one afternoon dominates. ⇒ Nur die besten Wertungen, auch wenn ein Nachmittag überwiegt.
+You kept this photo. ⇒ Du hast dieses Foto behalten.
+You removed this photo. ⇒ Du hast dieses Foto entfernt.
+Favourite in Immich, so it is always in. ⇒ Favorit in Immich, daher immer dabei.
+Scored {0}, among the best for {1}. ⇒ Wertung {0}, gehört zu den besten für {1}.
+Swapped out so every chapter has enough photos for its opener. ⇒ Ausgetauscht, damit jedes Kapitel genug Fotos für den Anfang hat.
+Best of {0}, kept so the chapter has its opener. ⇒ Bestes Foto aus {0}, behalten für den Kapitelanfang.
+Swapped out so every featured person appears at least once. ⇒ Ausgetauscht, damit jede wichtige Person mindestens einmal vorkommt.
+Best photo of a featured person who would otherwise be missing. ⇒ Bestes Foto einer wichtigen Person, die sonst fehlen würde.
+Looks too similar to an already picked photo ({0}); kept for variety. ⇒ Zu ähnlich wie ein bereits gewähltes Foto ({0}); als Alternative behalten.
+Scored {0}, but {1} already has {2#} of about {3#} highlights; kept for variety. ⇒ Wertung {0}, aber {1} hat schon {2} von etwa {3} Fotos; der Abwechslung wegen nicht gewählt.
+Scored {0}, but {1} already has {2#} picks; kept for variety. ⇒ Wertung {0}, aber {1} hat schon {2} Fotos; der Abwechslung wegen nicht gewählt.
+Scored {0}; the cut for this book was {1}. ⇒ Wertung {0}; die Grenze für dieses Buch lag bei {1}.
+Could not analyse this photo; image scores read as average. ⇒ Dieses Foto konnte nicht analysiert werden; es zählt als durchschnittlich.
+Near-duplicate of a better shot (best of {0#}). ⇒ Fast gleich wie ein besseres Bild (bestes von {0}).
+Best of {0#} taken within moments of each other. ⇒ Bestes von {0} kurz nacheinander aufgenommenen Bildern.
+No caption in Immich; only captioned photos are picked. ⇒ Keine Beschreibung in Immich; nur Fotos mit Beschreibung werden gewählt.
+Blurry (sharpness {0}); skipped. ⇒ Unscharf (Schärfe {0}); weggelassen.
+Blurry (sharpness {0}. ⇒ Unscharf (Schärfe {0}).
+Claude picked this frame of the burst: {0} ⇒ Claude hat dieses Bild der Serie gewählt: {0}
+Claude preferred another frame of this burst. ⇒ Claude hat ein anderes Bild dieser Serie vorgezogen.
+# --- Settings ---
+not probed ⇒ nicht geprüft
+Testing connection… ⇒ Verbindung wird getestet …
+Could not connect ⇒ Keine Verbindung
+Could not connect to {0} ⇒ Keine Verbindung zu {0}
+Immich did not answer. Check the URL, that the server is reachable from Bookbinder, and the API key. ⇒ Immich hat nicht geantwortet. Prüfe die Adresse, ob der Server von Bookbinder aus erreichbar ist, und den API-Key.
+Connected ⇒ Verbunden
+Connected to {0} ⇒ Verbunden mit {0}
+This app was built against Immich v{0}. Other versions usually work, but some endpoints may differ. ⇒ Diese App wurde für Immich v{0} gebaut. Andere Versionen funktionieren meist, einzelne Funktionen können abweichen.
+API key owner ⇒ Inhaber des API-Keys
+photos ⇒ Fotos
+albums ⇒ Alben
+people ⇒ Personen
+API key permissions ⇒ Berechtigungen des API-Keys
+Built against v{0} · {1} ⇒ Gebaut für v{0} · {1}
+Setup guide ⇒ Anleitung
+{0#} required permission{1} missing. Edit the API key in Immich (Account settings → API keys) and grant the ones marked red. ⇒ {0} {0|nötige Berechtigung fehlt|nötige Berechtigungen fehlen}. Bearbeite den API-Key in Immich (Kontoeinstellungen → API-Keys) und erlaube die rot markierten.
+Enter the Immich URL, e.g. http://immich_server:2283 ⇒ Gib die Immich-Adresse ein, z. B. http://immich_server:2283
+Paste an API key from Immich. ⇒ Füge einen API-Key aus Immich ein.
+That does not look like an Immich API key. ⇒ Das sieht nicht wie ein Immich-API-Key aus.
+Remove the saved Immich URL and API key? ⇒ Gespeicherte Immich-Adresse und API-Key entfernen?
+configured ⇒ eingerichtet
+not configured ⇒ nicht eingerichtet
+Bookbinder reads albums, people and photos through the Immich API with a read-only key. Create one in Immich under Account settings → API keys and grant the permissions listed below. {0} ⇒ Bookbinder liest Alben, Personen und Fotos über die Immich-API mit einem reinen Lese-Key. Lege ihn in Immich unter Kontoeinstellungen → API-Keys an und erlaube die unten aufgeführten Berechtigungen. {0}
+Read the setup guide ⇒ Anleitung lesen
+Server URL ⇒ Server-Adresse
+Base URL without /api, as reachable from the Bookbinder server. ⇒ Adresse ohne /api, wie sie vom Bookbinder-Server aus erreichbar ist.
+Stored encrypted on the server; never shown again. ⇒ Wird verschlüsselt auf dem Server gespeichert und nie wieder angezeigt.
+Paste your Immich API key ⇒ Immich-API-Key einfügen
+Could not remove the connection: {0} ⇒ Verbindung konnte nicht entfernt werden: {0}
+Saved. Re-testing the stored connection below. ⇒ Gespeichert. Die Verbindung wird unten erneut getestet.
+Test connection ⇒ Verbindung testen
+Remove connection ⇒ Verbindung entfernen
+Public URL ⇒ Öffentliche Adresse
+Where people reach Bookbinder from outside your network. Used for the QR code on the colophon page, the web viewer link and the PDF links Lulu downloads print files from. Leave empty to skip the QR code (Lulu ordering then stays off). ⇒ Unter dieser Adresse ist Bookbinder von außen erreichbar. Sie wird für den QR-Code auf der Schlussseite, den Link zur Webansicht und die PDF-Links für Lulu gebraucht. Leer lassen: kein QR-Code und keine Bestellung bei Lulu.
+Check reachability ⇒ Erreichbarkeit prüfen
+Save the URL first ⇒ Erst die Adresse speichern
+Save a public URL first ⇒ Erst eine öffentliche Adresse speichern
+Fetch a test PDF through the public URL, the way Lulu will ⇒ Ein Test-PDF über die öffentliche Adresse abrufen, wie Lulu es tun wird
+Reachable: the PDF came back intact ⇒ Erreichbar: Das PDF kam unverändert zurück
+Not reachable the way Lulu needs ⇒ Nicht so erreichbar, wie Lulu es braucht
+Deployment guide ⇒ Installationsanleitung
+Paste both the client key and the client secret from the Lulu developer portal. ⇒ Füge Client-Key und Client-Secret aus dem Lulu-Entwicklerportal ein.
+Remove the saved Lulu {0} key and secret? ⇒ Gespeicherten Lulu-Key und Secret ({0}) entfernen?
+Lulu printing ⇒ Druck bei Lulu
+{0} configured ⇒ {0} eingerichtet
+{0}: not configured ⇒ {0}: nicht eingerichtet
+Order printed books through the Lulu Print API. Keys come from the Lulu developer portal (sandbox and production are separate accounts); the app validates the PDFs, quotes the price and creates the print job, and you pay on lulu.com. {0} ⇒ Gedruckte Bücher über die Lulu-API bestellen. Die Keys stammen aus dem Lulu-Entwicklerportal (Testumgebung und Produktion sind getrennte Konten); die App prüft die PDFs, holt den Preis und legt den Auftrag an, bezahlt wird auf lulu.com. {0}
+Sandbox ⇒ Testumgebung
+on: orders are validated and priced at api.sandbox.lulu.com, never printed or charged. ⇒ an: Bestellungen werden nur geprüft und berechnet, nie gedruckt oder abgerechnet.
+off: orders go to api.lulu.com and cost real money once paid. ⇒ aus: Bestellungen gehen an api.lulu.com und kosten nach der Zahlung echtes Geld.
+Client key ({0}) ⇒ Client-Key ({0})
+Client secret ({0}) ⇒ Client-Secret ({0})
+Client key ⇒ Client-Key
+Client secret ⇒ Client-Secret
+A key is saved. Paste a new pair to replace it. ⇒ Ein Key ist gespeichert. Zum Ersetzen ein neues Paar einfügen.
+From your profile, API Keys, in the developer portal. ⇒ Aus deinem Profil im Entwicklerportal, unter API Keys.
+Could not remove the credentials: {0} ⇒ Zugangsdaten konnten nicht entfernt werden: {0}
+Could not switch environments: {0} ⇒ Umgebung konnte nicht gewechselt werden: {0}
+Saved. Testing the stored {0} credentials below. ⇒ Gespeichert. Die Zugangsdaten ({0}) werden unten getestet.
+Test credentials ⇒ Zugangsdaten testen
+Remove {0} credentials ⇒ Zugangsdaten entfernen ({0})
+Requesting a token from Lulu… ⇒ Token wird bei Lulu angefragt …
+Connected to Lulu {0} ⇒ Verbunden mit Lulu ({0})
+Lulu {0} rejected the credentials ⇒ Lulu ({0}) hat die Zugangsdaten abgelehnt
+Lulu did not answer. ⇒ Lulu hat nicht geantwortet.
+Save Lulu credentials first ⇒ Erst die Lulu-Zugangsdaten speichern
+Set the public URL first ⇒ Erst die öffentliche Adresse setzen
+Status webhook ({0}) ⇒ Status-Webhook ({0})
+deactivated by Lulu ⇒ von Lulu abgeschaltet
+polling only ⇒ nur regelmäßige Abfrage
+Subscribe ⇒ Abonnieren
+Unsubscribe ⇒ Abbestellen
+With a subscription Lulu tells this server the moment a print job moves (paid, in production, shipped); without one the app asks Lulu every ten minutes. Needs the public URL above and HTTPS; submissions are checked against your API secret. ⇒ Mit einem Abonnement meldet Lulu jede Änderung sofort; ohne fragt die App alle zehn Minuten nach. Braucht die öffentliche Adresse oben und HTTPS.
+# --- Orders (Lulu) ---
+Order from Lulu ⇒ Bei Lulu bestellen
+Lay out and render the book, then order printed copies. ⇒ Ordne das Buch an und erstelle die PDFs, dann kannst du gedruckte Exemplare bestellen.
+Validate the PDFs with Lulu, get a live quote, place the print job and pay on lulu.com. ⇒ PDFs bei Lulu prüfen lassen, Preis abrufen, Auftrag anlegen und auf lulu.com bezahlen.
+Connect Lulu in Settings to quote and order printed copies; the PDFs can always be uploaded to any printer by hand. ⇒ Verbinde Lulu in den Einstellungen, um Preise abzurufen und zu bestellen. Die PDFs kannst du auch selbst bei jeder Druckerei hochladen.
+Open orders ⇒ Bestellungen öffnen
+Order printed copies ⇒ Gedruckte Exemplare bestellen
+Lulu settings ⇒ Lulu-Einstellungen
+Order ⇒ Bestellen
+Place order ⇒ Bestellung aufgeben
+Refresh status ⇒ Status aktualisieren
+Refreshing… ⇒ Wird aktualisiert …
+Cancel this quote? ⇒ Dieses Angebot verwerfen?
+Pay on lulu.com ⇒ Auf lulu.com bezahlen
+Ship to ⇒ Lieferadresse
+Shipping ⇒ Versand
+Shipping ({0}) ⇒ Versand ({0})
+Tax ⇒ Steuer
+Total ⇒ Summe
+Order progress ⇒ Fortschritt der Bestellung
+Open Settings ⇒ Einstellungen öffnen
+Open the book ⇒ Buch öffnen
+Back to the book ⇒ Zurück zum Buch
+Book page ⇒ Buchseite
+Before ordering ⇒ Vor der Bestellung
+See print readiness ⇒ Druckprüfung ansehen
+Paper ⇒ Papier
+Cover finish ⇒ Umschlagoberfläche
+Print quality ⇒ Druckqualität
+Save product ⇒ Produkt speichern
+Matte ⇒ Matt
+Gloss ⇒ Glänzend
+Full name ⇒ Vollständiger Name
+Email ⇒ E-Mail
+Street ⇒ Straße
+Street, line 2 ⇒ Straße, Zeile 2
+City ⇒ Stadt
+Postcode ⇒ Postleitzahl
+Country code ⇒ Ländercode
+Phone ⇒ Telefon
+Copies ⇒ Exemplare
+Validate and quote ⇒ Prüfen und Preis abrufen
+Could not load orders: {0} ⇒ Bestellungen konnten nicht geladen werden: {0}
+No orders yet. The first quote appears here. ⇒ Noch keine Bestellungen. Das erste Angebot erscheint hier.
+No orders yet. Open a laid-out book and choose {0}; sandbox orders show up here too. ⇒ Noch keine Bestellungen. Öffne ein angeordnetes Buch und wähle {0}; auch Testbestellungen erscheinen hier.
+Deleted book ⇒ Gelöschtes Buch
+# --- Viewer ---
+Could not reach the server. ⇒ Der Server ist nicht erreichbar.
+The server answered {0}. ⇒ Der Server hat {0} geantwortet.
+The server sent something this viewer does not understand. ⇒ Der Server hat etwas gesendet, das diese Ansicht nicht versteht.
+Too many attempts. Wait a minute and try again. ⇒ Zu viele Versuche. Warte eine Minute und versuche es erneut.
+This book is password protected ⇒ Dieses Buch ist passwortgeschützt
+Enter the password you were given with the link. ⇒ Gib das Passwort ein, das du mit dem Link bekommen hast.
+Checking… ⇒ Wird geprüft …
+Pages {0#}–{1#} of {2#} ⇒ Seiten {0}–{1} von {2}
+Page {0#} of {1#} ⇒ Seite {0} von {1}
+The pages are being prepared; this page refreshes by itself in a moment. ⇒ Die Seiten werden vorbereitet; diese Ansicht aktualisiert sich gleich von selbst.
+The pages of this book have not been published yet. Ask whoever sent you the link to render the web preview. ⇒ Die Seiten dieses Buchs sind noch nicht veröffentlicht. Bitte die Person, die dir den Link geschickt hat, die Webansicht zu erstellen.
+Close chapters ⇒ Kapitel schließen
+Opening the book… ⇒ Buch wird geöffnet …
+This link has expired ⇒ Dieser Link ist abgelaufen
+This link was revoked ⇒ Dieser Link wurde widerrufen
+Ask whoever shared the book with you for a new link. ⇒ Bitte die Person, die das Buch geteilt hat, um einen neuen Link.
+No book here ⇒ Hier ist kein Buch
+This link does not point at a shared book. Check that you copied the whole address. ⇒ Dieser Link führt zu keinem geteilten Buch. Prüfe, ob du die ganze Adresse kopiert hast.
+This link does not exist ⇒ Diesen Link gibt es nicht
+This book no longer exists ⇒ Dieses Buch gibt es nicht mehr
+# --- Checks and server messages ---
+{0#} pages exceeds the {1#}-page maximum for {2}; trim the selection or raise the photo density. ⇒ {0} Seiten sind mehr als die {1} erlaubten für {2}; verkleinere die Auswahl oder setze mehr Fotos pro Seite.
+Laid out {0#} pages for a {1#}-page target; the album has more photos than fit at a comfortable density. ⇒ {0} Seiten angeordnet bei einem Ziel von {1}; das Album hat mehr Fotos, als bequem hineinpassen.
+{0#} pages; {1} needs {2}. ⇒ {0} Seiten; {1} braucht {2}.
+Page {0#} has an empty photo slot. ⇒ Seite {0} hat ein leeres Fotofeld.
+{0} on page {1#} prints at {2#} ppi ({3}; {4#}+ is safe). ⇒ {0} auf Seite {1} wird mit {2} ppi gedruckt ({3}; ab {4} ist es sicher).
+A photo ⇒ Ein Foto
+The caption on page {0#} reaches into the {1} in safety band and may be trimmed. ⇒ Der Bildtext auf Seite {0} reicht in den Sicherheitsrand ({1} Zoll) und könnte angeschnitten werden.
+{0} prints at {1#} ppi across the cover ({2}; {3#}+ is safe). ⇒ {0} wird auf dem Umschlag mit {1} ppi gedruckt ({2}; ab {3} ist es sicher).
+The cover photo ⇒ Das Umschlagfoto
+A photo box ⇒ Ein Fotorahmen
+The title ⇒ Der Titel
+The subtitle ⇒ Der Untertitel
+The back-cover text ⇒ Der Text auf der Rückseite
+A text box ⇒ Ein Textfeld
+too low ⇒ zu wenig
+soft ⇒ unscharf
+{0} on the cover reaches the {1} safety band, the spine or the wrap and may be trimmed or folded. ⇒ {0} auf dem Umschlag reicht in den Sicherheitsrand ({1}), den Rücken oder den Umschlagfalz und könnte angeschnitten oder geknickt werden.
+The book has no cover yet. Lay the book out again or set one on the book page. ⇒ Das Buch hat noch keinen Umschlag. Ordne es neu an oder lege auf der Buchseite einen fest.
+The cover PDF was sized for {0#} pages; the book now has {1#}, so the spine width changed. Render the cover again. ⇒ Das Umschlag-PDF passt zu {0} Seiten; das Buch hat jetzt {1}, also ist der Rücken anders breit. Erstelle den Umschlag neu.
+The book changed after the cover PDF was rendered. Render the cover again. ⇒ Das Buch wurde nach dem Umschlag-PDF geändert. Erstelle den Umschlag neu.
+The book changed after the last print PDF. Render it again before ordering. ⇒ Das Buch wurde nach dem letzten Druck-PDF geändert. Erstelle es vor dem Bestellen neu.
+No cover PDF has been rendered yet. ⇒ Es wurde noch kein Umschlag-PDF erstellt.
+No print PDF has been rendered yet. ⇒ Es wurde noch kein Druck-PDF erstellt.
+Interrupted by a server restart ⇒ Durch einen Neustart des Servers unterbrochen
+Immich is not configured ⇒ Immich ist nicht eingerichtet
+Immich is not configured. ⇒ Immich ist nicht eingerichtet.
+Immich is not configured. Save a server URL and API key in Settings first. ⇒ Immich ist nicht eingerichtet. Speichere zuerst Server-Adresse und API-Key in den Einstellungen.
+This book has no selection rules yet ⇒ Dieses Buch hat noch keine Auswahlregeln
+No photos were found for this book. Check its sources in Immich. ⇒ Für dieses Buch wurden keine Fotos gefunden. Prüfe die Quellen in Immich.
+No photos were found for these sources. ⇒ Für diese Quellen wurden keine Fotos gefunden.
+No photos are picked. Keep at least one photo on the review page before laying out. ⇒ Keine Fotos ausgewählt. Behalte auf der Prüfseite mindestens ein Foto, bevor du anordnest.
+Immich {0} failed with HTTP {1}{2} ⇒ Immich {0} ist mit HTTP {1} fehlgeschlagen{2}
+{0#} photo{1} in the date range {2} taken outside the trip's places and left out. ⇒ {0} {0|Foto|Fotos} aus dem Zeitraum {0|liegt|liegen} außerhalb der Orte dieser Reise und {0|wurde|wurden} weggelassen.
+Smart search "{0}" stopped at its limit of {1#} photos; raise the limit to consider more. ⇒ Die Suche „{0}“ hat die Grenze von {1} Fotos erreicht; erhöhe sie, um mehr zu berücksichtigen.
+Immich {0} differs from the version this app was built against ({1}); some features may not work. ⇒ Immich {0} weicht von der Version ab, für die diese App gebaut wurde ({1}); einzelne Funktionen gehen vielleicht nicht.
+Could not reach Immich at {0}: {1} ⇒ Immich ist unter {0} nicht erreichbar: {1}
+Immich rejected the API key (HTTP 401) ⇒ Immich hat den API-Key abgelehnt (HTTP 401)
+Could not read the API key user ({0}) ⇒ Der Benutzer des API-Keys konnte nicht gelesen werden ({0})
+API key is missing permissions: {0} ⇒ Dem API-Key fehlen Berechtigungen: {0}
+{0}, {1} & {2} more places ⇒ {0}, {1} & {2} weitere Orte
+Book fonts could not be loaded ⇒ Die Schriften des Buchs konnten nicht geladen werden
+{0} ({1}); the PDF uses fallback fonts. The installation is incomplete: reinstall or update the app. ⇒ {0} ({1}); das PDF nutzt Ersatzschriften. Die Installation ist unvollständig: Installiere oder aktualisiere die App neu.
+{0} transparency, which PDF 1.3 cannot hold; drawn as one {1#} ppi image instead (text included). ⇒ {0} Transparenz, die PDF 1.3 nicht kann; stattdessen als ein Bild mit {1} ppi gezeichnet (samt Text).
+Page {0} uses ⇒ Seite {0} nutzt
+Pages {0} use ⇒ Seiten {0} nutzen
+Cover spine {0} in ({1}) for {2} pages ⇒ Umschlagrücken {0} Zoll ({1}) bei {2} Seiten
+Cannot delete a render while it is running ⇒ Während des Erstellens kann nicht gelöscht werden
+The book has no pages yet; run the layout first ⇒ Das Buch hat noch keine Seiten; ordne es zuerst an
+The book has no cover yet; lay it out again or set one on the book page ⇒ Das Buch hat noch keinen Umschlag; ordne es neu an oder lege auf der Buchseite einen fest
+The book has no cover yet. Lay it out again or set one on the book page ⇒ Das Buch hat noch keinen Umschlag. Ordne es neu an oder lege auf der Buchseite einen fest
+The book has no pages yet. ⇒ Das Buch hat noch keine Seiten.
+The book changed since this copy was loaded (another tab, the book page, or a Claude job). It has been reloaded; apply your change again. ⇒ Das Buch wurde inzwischen anderswo geändert (anderer Tab, Buchseite oder Claude-Auftrag). Es wurde neu geladen; nimm deine Änderung noch einmal vor.
+Could not fetch photos from Immich: {0} ⇒ Fotos konnten nicht aus Immich geholt werden: {0}
+Lay out the book before rendering it ⇒ Ordne das Buch an, bevor du ein PDF erstellst
+Lay out the book before sharing it ⇒ Ordne das Buch an, bevor du es teilst
+Lay out the book first. ⇒ Ordne zuerst das Buch an.
+Image file is missing on disk ⇒ Die Bilddatei fehlt auf dem Server
+PDF file is missing on disk ⇒ Die PDF-Datei fehlt auf dem Server
+Render not found ⇒ PDF nicht gefunden
+Invalid date range ⇒ Ungültiger Zeitraum
+A selection run is in progress; wait for it to finish. ⇒ Eine Auswahl läuft gerade; warte, bis sie fertig ist.
+None of those photos belong to this selection ⇒ Keines dieser Fotos gehört zu dieser Auswahl
+{0#} photo{1} could not be analysed and score as average. ⇒ {0} {0|Foto konnte|Fotos konnten} nicht analysiert werden und {0|zählt|zählen} als durchschnittlich.
+Face boxes were not fetched ({0}); the API key may lack face.read. People still count by name. ⇒ Gesichter wurden nicht abgerufen ({0}); dem API-Key fehlt vielleicht face.read. Personen zählen trotzdem über den Namen.
+Photo selection failed ⇒ Fotoauswahl fehlgeschlagen
+Notifications are not configured ⇒ Benachrichtigungen sind nicht eingerichtet
+{0#} of {1#} ⇒ {0} von {1}
+# --- Leftovers ---
+Align {0} ⇒ Ausrichten: {0}
+left ⇒ links
+center ⇒ Mitte
+right ⇒ rechts
+Esc ⇒ Esc
+the quoted amount ⇒ den angebotenen Betrag
+interior ⇒ Innenseiten
+Reference ⇒ Referenz
+Created {0} ⇒ Angelegt {0}
+revoked {0} ⇒ widerrufen {0}
+· {0#} photos ⇒ · {0} Fotos
+· {0#} pages ⇒ · {0} Seiten
+{0#} px ⇒ {0} px
+Track {0} ⇒ {0} verfolgen
+Hardcover, casewrap ⇒ Hardcover, bedruckter Einband
+Softcover, perfect bound ⇒ Softcover, klebegebunden
+Fix the items above first ⇒ Behebe zuerst die Punkte oben
+Invalid book id ⇒ Ungültige Buch-ID
+Invalid id ⇒ Ungültige ID
+Unknown format {0} ⇒ Unbekanntes Format {0}
+{0} render failed ⇒ {0}: Erstellen fehlgeschlagen
+Asset {0} is placed more than once ⇒ Foto {0} ist mehrfach platziert
+{0} is a home-print format and has no cover ⇒ {0} ist ein Format für den Heimdruck und hat keinen Umschlag
+{0} is a home-print format and has no cover; choose a CEWE or Lulu format for a cover PDF ⇒ {0} ist ein Format für den Heimdruck und hat keinen Umschlag; wähle für ein Umschlag-PDF ein CEWE- oder Lulu-Format
+PDF has {0#} pages but expected {1#}. ⇒ Das PDF hat {0} Seiten, erwartet waren {1}.
+No usable image for {0}: {1} ⇒ Kein brauchbares Bild für {0}: {1}
+Downloads are not enabled for this link ⇒ Für diesen Link ist der Download nicht erlaubt
+No PDF has been rendered for this book yet ⇒ Für dieses Buch wurde noch kein PDF erstellt
+Selection run not found ⇒ Auswahl nicht gefunden
+Share not found ⇒ Link nicht gefunden
+Book was deleted ⇒ Das Buch wurde gelöscht
+{0#} example photo{1} of {2} could not be used for a similarity search (deleted, or not an image). ⇒ {0} {0|Beispielfoto|Beispielfotos} von {2} {0|konnte|konnten} nicht für die Ähnlichkeitssuche genutzt werden (gelöscht oder kein Bild).

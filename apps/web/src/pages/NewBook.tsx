@@ -8,14 +8,15 @@ import {
   LOCALE_LABELS,
   PHOTO_LABELS_LABELS,
   THEMES,
+  bcp47,
   formatGroup,
   formatIsoRange,
-  normalizeLocale,
   type Locale,
   type PhotoLabels,
   type BookFormat,
   type SavedPet,
 } from '@bookbinder/shared';
+import { uiLocale } from '../i18n/locale.ts';
 import { PageHeader } from '../components/Shell.tsx';
 import { StepRail } from '../components/StepRail.tsx';
 import { Icon } from '../components/Icon.tsx';
@@ -119,7 +120,7 @@ function rangeBounds(range: string): { from: string; to: string } {
 }
 
 function tripTitleFor(t: TripSuggestion): string {
-  const month = new Date(`${t.start}T00:00:00Z`).toLocaleDateString('en-US', {
+  const month = new Date(`${t.start}T00:00:00Z`).toLocaleDateString(bcp47(uiLocale()), {
     month: 'long',
     year: 'numeric',
     timeZone: 'UTC',
@@ -785,7 +786,7 @@ export function NewBookPage() {
   const [titleEdited, setTitleEdited] = useState(false);
   const [formatId, setFormatId] = useState(DEFAULT_FORMAT_ID);
   const [photoLabels, setPhotoLabels] = useState<PhotoLabels>('place');
-  const [locale, setLocale] = useState<Locale>(() => normalizeLocale(typeof navigator !== 'undefined' ? navigator.language : undefined));
+  const [locale, setLocale] = useState<Locale>(() => uiLocale());
   const [targetPages, setTargetPages] = useState(TARGET_PAGES);
   const [submitted, setSubmitted] = useState(false);
 

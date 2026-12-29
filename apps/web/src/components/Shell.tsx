@@ -6,6 +6,7 @@ import { Chip, Dot, Skeleton } from './ui.tsx';
 import { useImmichStatus, useLogout, useMe, useSettings } from '../lib/queries.ts';
 import { compactUrl, formatNumber } from '../lib/format.ts';
 import { errorMessage } from '../lib/api.ts';
+import { ServerLocale } from '../lib/locale.tsx';
 
 interface NavItem {
   to: string;
@@ -187,7 +188,12 @@ export function RequireAuth() {
     );
   }
 
-  return <Outlet />;
+  return (
+    <>
+      <ServerLocale />
+      <Outlet />
+    </>
+  );
 }
 
 /** Authenticated layout: sidebar plus main column. */
@@ -221,6 +227,7 @@ export function Shell() {
 
   return (
     <div className="shell">
+      <ServerLocale />
       <Sidebar />
       <main className="main" id="main">
         <Outlet />
