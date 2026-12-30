@@ -7,7 +7,7 @@ export interface BookMetaOptions {
   shareUrl?: string | undefined;
 }
 
-export function bookMetaFor(book: Pick<Book, 'title' | 'subtitle'> & { locale?: Locale | undefined } & Partial<Pick<Book, 'chapters' | 'pages' | 'rules'>>, assets: Iterable<BookAsset>, photoCount: number, opts: BookMetaOptions = {}): BookMeta {
+export function bookMetaFor(book: Pick<Book, 'title' | 'subtitle'> & { locale?: Locale | undefined } & Partial<Pick<Book, 'chapters' | 'pages' | 'rules' | 'photoTexts'>>, assets: Iterable<BookAsset>, photoCount: number, opts: BookMetaOptions = {}): BookMeta {
   const list = [...assets];
   const locale: Locale = book.locale ?? 'en';
   const chapters = chapterMetaFor(book, new Map(list.map((a) => [a.id, a])));
@@ -20,6 +20,7 @@ export function bookMetaFor(book: Pick<Book, 'title' | 'subtitle'> & { locale?: 
     ...(chapters.size > 0 ? { chapters } : {}),
     ...(opts.shareUrl ? { shareUrl: opts.shareUrl } : {}),
     ...(book.rules?.chapterMaps ? { chapterMaps: true } : {}),
+    ...(book.photoTexts ? { photoTexts: book.photoTexts } : {}),
   };
 }
 

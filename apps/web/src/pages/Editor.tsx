@@ -27,6 +27,7 @@ import { Icon } from '../components/Icon.tsx';
 import { Button, Chip, LinkButton, Note, Skeleton } from '../components/ui.tsx';
 import { RenderButtons, isActiveRender } from '../components/Renders.tsx';
 import { DesignOverlay, DesignPanel, ShortcutHelp, useDesignDrag, type DesignSurface, type FramePatch, type SurfaceBox } from '../components/Designer.tsx';
+import { PhotoLabelField } from '../components/PhotoLabelField.tsx';
 import { CropPanel, useCropDrag } from '../components/CropTool.tsx';
 import { keys, useAiJobs, useBook, useBookAssets, useLayoutBook, useRenders, useSaveBook, useShares } from '../lib/queries.ts';
 import { errorMessage, isApiError, thumbnailUrl } from '../lib/api.ts';
@@ -71,17 +72,18 @@ const AUTOSAVE_MS = 1200;
 /** `pageIndex` of a slot reference that points at the cover instead of a page. */
 const COVER = -1;
 
-/** The editable document: pages and cover share one undo stack. */
+/** The editable document: pages, cover and photo labels share one undo stack. */
 interface Doc {
   pages: Page[];
   cover: BookCover | undefined;
+  photoTexts: Book['photoTexts'];
 }
 
-function docOf(book: Pick<Book, 'pages' | 'cover'>): Doc {
-  return { pages: book.pages, cover: book.cover };
+function docOf(book: Pick<Book, 'pages' | 'cover' | 'photoTexts'>): Doc {
+  return { pages: book.pages, cover: book.cover, photoTexts: book.photoTexts };
 }
 function docKey(doc: Doc): string {
-  return JSON.stringify([doc.pages, doc.cover ?? null]);
+  return JSON.stringify([doc.pages, doc.cover ?? null, doc.photoTexts ?? null]);
 }
 
 /** Tiny wireframe of a template's photo slots for the picker. */
@@ -203,6 +205,17 @@ function Editor({ book, assets, format, theme }: EditorProps) {
 
   const apply = useCallback((nextPages: Page[], coalesce?: string) => setHistory((h) => historyPush(h, { ...h.present, pages: nextPages }, coalesce ? { key: coalesce } : undefined)), []);
   const applyCover = useCallback((next: BookCover, coalesce?: string) => setHistory((h) => historyPush(h, { ...h.present, cover: next }, coalesce ? { key: coalesce } : undefined)), []);
+  /** Types over the label of one photo; undefined goes back to the automatic one. */
+  const applyPhotoText = useCallback(
+    (assetId: string, text: string | undefined) =>
+      setHistory((h) => {
+        const next = { ...h.present.photoTexts };
+        if (text === undefined) delete next[assetId];
+        else next[assetId] = text;
+        return historyPush(h, { ...h.present, photoTexts: Object.keys(next).length > 0 ? next : undefined }, { key: `photo-text:${assetId}` });
+      }),
+    [],
+  );
   const undo = useCallback(() => setHistory(historyUndo), []);
   const redo = useCallback(() => setHistory(historyRedo), []);
 
@@ -216,6 +229,8 @@ function Editor({ book, assets, format, theme }: EditorProps) {
     const next: Book = { ...b, pages: snapshot.pages, status: b.status === 'draft' ? 'editing' : b.status, updatedAt };
     if (snapshot.cover) next.cover = snapshot.cover;
     else delete next.cover;
+    if (snapshot.photoTexts) next.photoTexts = snapshot.photoTexts;
+    else delete next.photoTexts;
     return next;
   }, []);
   const saveDoc = useCallback(
@@ -345,7 +360,7 @@ function Editor({ book, assets, format, theme }: EditorProps) {
 
   const placed = useMemo(() => new Set(pages.flatMap(pageAssetIds)), [pages]);
   // Chapter titles and photo counts follow the working copy of the pages, not the saved book.
-  const meta = useMemo(() => bookMetaFor({ ...book, pages }, assets.filter((a) => placed.has(a.id)), placed.size, { shareUrl }), [book, pages, assets, placed, shareUrl]);
+  const meta = useMemo(() => bookMetaFor({ ...book, pages, photoTexts: doc.photoTexts }, assets.filter((a) => placed.has(a.id)), placed.size, { shareUrl }), [book, pages, doc.photoTexts, assets, placed, shareUrl]);
   const chapterStarts = useMemo(() => new Map(book.chapters.map((c) => [c.id, c])), [book.chapters]);
   /** Chapter that opens on a spread (its opener photo page is the spread's left page). */
   const chapterOpening = (sp: Spread) => {
@@ -1229,7 +1244,7 @@ function Editor({ book, assets, format, theme }: EditorProps) {
                       checked={Boolean(book.rules?.chapterMaps)}
                       disabled={!book.rules || save.isPending}
                       onChange={(e) => {
-                        if (book.rules) save.mutate({ ...book, pages, rules: { ...book.rules, chapterMaps: e.target.checked } });
+                        if (book.rules) save.mutate({ ...book, pages, ...(doc.photoTexts ? { photoTexts: doc.photoTexts } : {}), rules: { ...book.rules, chapterMaps: e.target.checked } });
                       }}
                     />
                     <span className={`toggle__track${book.rules?.chapterMaps ? ' toggle__track--on' : ''}`} aria-hidden="true">
@@ -1344,6 +1359,15 @@ function Editor({ book, assets, format, theme }: EditorProps) {
                   onZoom={(z) => selected && commitCrop(selected, zoomCrop(selectedContent?.crop, z), `zoom:${selected.pageIndex}:${selected.slotId}`)}
                   onReset={() => selected && commitCrop(selected, undefined)}
                 />
+                {selected.pageIndex !== COVER ? (
+                  <PhotoLabelField
+                    asset={selectedAsset}
+                    labels={theme.photoLabels}
+                    locale={book.locale}
+                    value={doc.photoTexts?.[selectedAsset.id]}
+                    onChange={(text) => applyPhotoText(selectedAsset.id, text)}
+                  />
+                ) : null}
                 {selected.pageIndex !== COVER ? (
                   <div className="row" style={{ gap: 8 }}>
                     <Button className="grow" icon="swap" onClick={() => setSwapFrom(selected)} aria-pressed={Boolean(swapFrom)} title="Then click another photo to exchange places">

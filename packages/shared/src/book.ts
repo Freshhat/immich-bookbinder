@@ -235,6 +235,12 @@ export const Book = z.object({
   pages: z.array(Page).default([]),
   /** Created by the layout when absent (M4); only Lulu formats render it. */
   cover: BookCover.optional(),
+  /**
+   * Photo labels typed by hand, by asset id: they replace the date and place from Immich, and ""
+   * prints none for that photo. Kept with the book, not the page, so moving a photo or a new
+   * layout never loses them. Shown only while the theme prints photo labels.
+   */
+  photoTexts: z.record(Id, z.string().max(200)).optional(),
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
 });

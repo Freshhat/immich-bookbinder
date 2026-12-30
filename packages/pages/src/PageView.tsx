@@ -32,6 +32,8 @@ export interface BookMeta {
   shareUrl?: string | undefined;
   /** Draw the chapter map on chapter title pages (M7, `rules.chapterMaps`). */
   chapterMaps?: boolean | undefined;
+  /** Photo labels typed by hand, by asset id ("" = none); see `Book.photoTexts`. */
+  photoTexts?: Readonly<Record<string, string>> | undefined;
 }
 
 /** A chapter's photo locations as an SVG: graticule, route, dots. Null when nothing has coordinates. */
@@ -179,9 +181,10 @@ export function photoFrameStyle(theme: Theme, slot: Pick<SlotSpec, 'bleed'>, fil
 const LABEL_EM = 0.52;
 
 /** The label printed with a photo in a box `w` px wide, and the size it prints at. Undefined when there is nothing to print. */
-export function slotLabel(theme: Theme, asset: BookAsset | undefined, w: number, locale: Locale | undefined): { text: string; fontSize: number; stripPx: number } | undefined {
+export function slotLabel(theme: Theme, asset: BookAsset | undefined, w: number, meta: Pick<BookMeta, 'locale' | 'photoTexts'>): { text: string; fontSize: number; stripPx: number } | undefined {
   const fontSize = Math.min(theme.captionSizePx, w < 260 ? 10 : 12);
-  const text = photoLabel(asset, theme.photoLabels, locale, Math.floor(w / (fontSize * LABEL_EM)));
+  if (!asset || !theme.photoLabels || theme.photoLabels === 'none') return undefined;
+  const text = meta.photoTexts?.[asset.id]?.trim() ?? photoLabel(asset, theme.photoLabels, meta.locale, Math.floor(w / (fontSize * LABEL_EM)));
   return text ? { text, fontSize, stripPx: Math.round(fontSize * 1.7) } : undefined;
 }
 
@@ -359,7 +362,7 @@ function PageViewImpl({
 
           if (slot.role === 'hero' || slot.role === 'photo') {
             const asset = content?.assetId ? assets.get(content.assetId) : undefined;
-            const label = slotLabel(theme, asset, r.w, meta.locale);
+            const label = slotLabel(theme, asset, r.w, meta);
             const labelText: CSSProperties = label
               ? {
                   fontFamily: theme.bodyFont,

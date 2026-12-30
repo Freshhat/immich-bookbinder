@@ -397,4 +397,17 @@ describe('photo labels', () => {
     const bleed = { ...matted, templateId: 'one-up-full-bleed' };
     expect(renderToStaticMarkup(<PageView page={bleed} format={format} theme={labelled} assets={assets} imageSrc={imageSrc} meta={meta} />)).toContain('bb-photo-label--tag');
   });
+
+  it('prints a typed label instead of the automatic one, and none when it is empty', () => {
+    const labelled = resolveTheme('warm-editorial', { photoLabels: 'place' });
+    const page = { ...pages[2]!, templateId: 'one-up-matted', slots: [{ slotId: 'p1', assetId: 'a1' }] };
+    const draw = (photoTexts: Record<string, string>, t = labelled) =>
+      renderToStaticMarkup(<PageView page={page} format={format} theme={t} assets={assets} imageSrc={imageSrc} meta={bookMetaFor({ title: 'X', photoTexts }, assets.values(), 1)} />);
+    const typed = draw({ a1: 'Sommer 2023 · Strand' });
+    expect(typed).toContain('Sommer 2023 · Strand');
+    expect(typed).not.toContain('May 12, 2026');
+    expect(draw({ a1: '' })).not.toContain('bb-photo-label');
+    expect(draw({ a2: 'x' })).toContain('May 12, 2026');
+    expect(draw({ a1: 'x' }, theme)).not.toContain('bb-photo-label');
+  });
 });

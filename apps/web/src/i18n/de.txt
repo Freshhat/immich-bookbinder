@@ -73,7 +73,7 @@ Error ⇒ Fehler
 Status ⇒ Status
 Next ⇒ Weiter
 Previous ⇒ Zurück
-Back ⇒ Zurück
+Back ⇒ Nach hinten
 Continue ⇒ Weiter
 Try again ⇒ Erneut versuchen
 Could not save: {0} ⇒ Speichern fehlgeschlagen: {0}
@@ -1081,3 +1081,8 @@ Spread across days ⇒ Über die Tage verteilen
 slightly soft ⇒ etwas unscharf
 visibly soft ⇒ sichtbar unscharf
 {0} · Review picks ⇒ {0} · Auswahl prüfen
+Text under the photo ⇒ Text unter dem Foto
+No text for this photo ⇒ Kein Text für dieses Foto
+Use the date and place from Immich again ⇒ Wieder Datum und Ort aus Immich verwenden
+Changes only this book, not Immich. Leave empty to print no text for this photo. ⇒ Ändert nur dieses Buch, nicht Immich. Leer lassen, um bei diesem Foto nichts zu drucken.
+To print the date and place with photos, turn on Photo labels on the book page. ⇒ Um Datum und Ort zu drucken, stelle auf der Buchseite „Angaben zum Foto“ ein.

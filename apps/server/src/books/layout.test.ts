@@ -76,6 +76,16 @@ describe('album → layout → render', () => {
     expect(immich.requests.length).toBeGreaterThan(before);
   });
 
+  it('keeps photo labels typed by hand through a save and a new layout', async () => {
+    const book = Book.parse((await t.app.inject({ method: 'GET', url: `/api/books/${bookId}`, headers: { cookie } })).json());
+    const [first, second] = placedAssetIds(book.pages);
+    const photoTexts = { [first!]: 'Christmas 2023', [second!]: '' };
+    const saved = await t.app.inject({ method: 'PUT', url: `/api/books/${bookId}`, headers: { cookie }, payload: { ...book, photoTexts } });
+    expect(Book.parse(saved.json()).photoTexts).toEqual(photoTexts);
+    const again = await t.app.inject({ method: 'POST', url: `/api/books/${bookId}/layout`, headers: { cookie }, payload: { refetch: false } });
+    expect(LayoutResponse.parse(again.json()).book.photoTexts).toEqual(photoTexts);
+  });
+
   it('rejects a save that places one asset twice', async () => {
     const book = Book.parse((await t.app.inject({ method: 'GET', url: `/api/books/${bookId}`, headers: { cookie } })).json());
     const firstAsset = placedAssetIds(book.pages)[0]!;
